@@ -12,7 +12,6 @@ articleSource: transcript
 articleHash: 8526ca903ee4
 promptDocx: /assets/prompts/anime-fight-videos-claude-ai.docx
 promptPdf: /assets/prompts/anime-fight-videos-claude-ai.pdf
-extraFiles: [{"title":"Anime Fight Film: Master Prompt","kind":"prompt","sourceId":"1bUDQNOennDkqztAiQlmcxRWCKYQebDqgy8DoBw65aC8","text":"/assets/prompts/anime-fight-videos-claude-ai/anime-fight-film-master-prompt.txt","downloads":[{"label":"Word","ext":"docx","href":"/assets/prompts/anime-fight-videos-claude-ai/anime-fight-film-master-prompt.docx"},{"label":"PDF","ext":"pdf","href":"/assets/prompts/anime-fight-videos-claude-ai/anime-fight-film-master-prompt.pdf"},{"label":"Text","ext":"txt","href":"/assets/prompts/anime-fight-videos-claude-ai/anime-fight-film-master-prompt.txt","filename":"anime-fight-film-master-prompt.txt"}]}]
 tools:
   - name: "Claude"
     url: https://claude.ai

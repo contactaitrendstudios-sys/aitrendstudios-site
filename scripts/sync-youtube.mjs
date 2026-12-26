@@ -116,7 +116,11 @@ for (const v of feed) {
       const pick = prompts.find((f) => /prompt/i.test(f.name)) || prompts[0];
       if (pick) { main = pick; via = folder ? `folder "${folder.name}"` : `Doc "${pick.name || pick.id}" from the description`; }
     }
-    const extrasIn = files.filter((f) => f.id !== main?.id);
+    // Extra files: everything except the main prompt, and except Docs that are copies of it
+    // (e.g. the same prompt in the folder and linked in the description)
+    const same = (t) => String(t || "").replace(/\s+/g, " ").trim();
+    const mainText = main ? same(main.text ?? (main.text = await getDocText(main.id))) : "";
+    const extrasIn = files.filter((f) => f.id !== main?.id && !(f.type === "doc" && mainText && same(f.text) === mainText));
     if (!main && !extrasIn.length) {
       if (post) report.unchanged.push(`${v.title} (no files found, left as it is)`);
       else report.skipped.push(`${v.title} (no prompt Doc or files in the folder or description yet)`);
