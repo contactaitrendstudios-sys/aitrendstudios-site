@@ -35,6 +35,17 @@ Every file is picked up and added to the post:
   and every file gets download buttons (a skill Doc also downloads as `SKILL.md`; `.skill`/`.zip` files
   download as they are). Skills are labelled "Claude skill" and listed under "Files in this tutorial".
 
+**Naming files in the master prompt folder** (one folder for all videos, no sub-folders needed):
+| File in the folder | Shown on the tutorial page as |
+|---|---|
+| `<video title>-masterprompt` or `<video title>-mp` (Google Doc) | the big **Master Prompt** box: copy + Word / PDF / Text |
+| `<video title>-skill` (Google Doc) | a **Claude Skill** box: copy + **ZIP for Claude** (`<skill-name>/SKILL.md`, ready to upload in Claude → Settings → Capabilities → Skills) + SKILL.md / Word / PDF |
+| `<video title>-skill.zip` (uploaded zip or `.skill`) | a **Claude Skill** box: the zip downloads exactly as uploaded, and the SKILL.md inside is shown with a copy button |
+| `<video title>` (no suffix) | the Master Prompt box (old style, still works) |
+
+The title only needs to be roughly the same as the YouTube title. A skill Doc without SKILL.md front matter
+(`name:` / `description:`) gets one added in the ZIP automatically, but writing your own is better.
+
 **Where the files come from** (all shared "Anyone with the link → Viewer"):
 1. **A Drive folder linked in the video description** (easiest): put the master prompt Doc and the skill
    file (and anything else) in one folder, and paste the folder link in the description. Every file in it is used.

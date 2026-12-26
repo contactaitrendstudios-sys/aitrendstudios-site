@@ -9,6 +9,7 @@
 // and its own download buttons. Nothing needs a login: files must be shared "Anyone with the link".
 import fs from "node:fs";
 import path from "node:path";
+import { zipSync, unzipSync, strToU8, strFromU8 } from "fflate";
 import { ROOT, site } from "./lib.mjs";
 
 const decode = (s) =>
@@ -100,6 +101,26 @@ export const fileSlug = (name) =>
   String(name).toLowerCase().replace(/\.[a-z0-9]{1,8}$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "file";
 const niceTitle = (name) => String(name).replace(/\.[a-z0-9]{1,8}$/i, "").replace(/[_]+/g, " ").trim() || "Download";
 
+// "Video title-skill", "Video title - masterprompt", "Video title_mp.docx" → { base: "Video title", role }
+// role: "skill" | "prompt" | "" (no suffix). Used to match files in the prompt folder to a video.
+export function splitRole(name = "") {
+  const noExt = String(name).replace(/\.(zip|skill|md|txt|docx?|pdf)$/i, "");
+  const m = noExt.match(/^(.*?)[\s_\-–—:]+(skill|master[\s_-]*prompt|mp)$/i);
+  if (!m || !m[1].trim()) return { base: noExt.trim(), role: "" };
+  return { base: m[1].trim(), role: /skill/i.test(m[2]) ? "skill" : "prompt" };
+}
+
+// SKILL.md needs front matter with a name and a description; add it when the Doc has none
+const skillName = (md, fallback) => (md.match(/^---\s*\n[\s\S]*?\bname:\s*["']?([^\n"']+)/) || [])[1]?.trim() || fallback;
+function asSkillMd(text, fallbackName, title) {
+  if (/^---\s*\n[\s\S]*?\nname:[\s\S]*?\ndescription:[\s\S]*?\n---/.test(text)) return text;
+  const firstLine = text.split("\n").map((l) => l.replace(/^#+\s*/, "").trim()).find((l) => l.length > 20) || title;
+  return `---\nname: ${fallbackName}\ndescription: ${JSON.stringify(firstLine.slice(0, 200))}\n---\n\n${text}`;
+}
+// A Claude skill upload: <skill-name>/SKILL.md inside a zip (fixed date, so the bytes only change with the text)
+const skillZip = (md, folder) => Buffer.from(zipSync({ [`${folder}/SKILL.md`]: [strToU8(md), { mtime: new Date("2026-01-01T00:00:00Z") }] }, { level: 9 }));
+const skillTitle = (md, fallback) => { const n = skillName(md, ""); return n ? `Claude Skill: ${n.replace(/[-_]+/g, " ")}` : fallback; };
+
 // ---- Saving ----
 const FILES = path.join(ROOT, "src/assets/prompts");
 const DOC_FORMATS = { docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", pdf: "application/pdf" };
@@ -132,40 +153,65 @@ export async function saveExtras(files, slug, dry) {
   const dir = path.join(FILES, slug), url = `/assets/prompts/${slug}`;
   const extras = [], keep = new Set(), used = new Set();
   const unique = (base) => { let b = base, n = 2; while (used.has(b)) b = `${base}-${n++}`; used.add(b); return b; };
+  const ORDER = ["zip", "skill", "md", "docx", "pdf", "txt"];
   for (const f of files) {
     if (f.type === "doc") {
       const text = f.text ?? (await getDocText(f.id));
       const name = f.name || (await getDocName(f.id)) || "Prompt";
-      const skill = looksLikeSkill(name, text);
-      const base = unique(fileSlug(name));
+      const role = splitRole(name).role;
+      const skill = role === "skill" || (role !== "prompt" && looksLikeSkill(name, text));
+      const base = unique(skill ? "claude-skill" : fileSlug(splitRole(name).base || name));
+      const md = skill ? asSkillMd(text, fileSlug(skillName(text, "") || splitRole(name).base || "skill"), splitRole(name).base) : "";
       const textFile = `${base}.${skill ? "md" : "txt"}`;
-      const changed = writeIfChanged(path.join(dir, textFile), text + "\n", dry);
+      const changed = writeIfChanged(path.join(dir, textFile), (skill ? md : text) + "\n", dry);
       keep.add(textFile);
       const downloads = [{ label: skill ? "SKILL.md" : "Text", ext: skill ? "md" : "txt", href: `${url}/${textFile}`, filename: skill ? "SKILL.md" : textFile }];
+      if (skill) {
+        const folder = fileSlug(skillName(md, "skill"));
+        writeIfChanged(path.join(dir, `${base}.zip`), skillZip(md, folder), dry);
+        keep.add(`${base}.zip`);
+        downloads.push({ label: "ZIP for Claude", ext: "zip", href: `${url}/${base}.zip`, filename: `${folder}.zip` });
+      }
       for (const ext of Object.keys(DOC_FORMATS)) {
         const out = `${base}.${ext}`;
         if (changed || !fs.existsSync(path.join(dir, out))) writeIfChanged(path.join(dir, out), await exportDoc(f.id, ext), dry);
         keep.add(out);
-        downloads.unshift({ label: ext === "docx" ? "Word" : "PDF", ext, href: `${url}/${out}` });
+        downloads.push({ label: ext === "docx" ? "Word" : "PDF", ext, href: `${url}/${out}` });
       }
-      downloads.sort((a, b) => ["docx", "pdf", "md", "txt"].indexOf(a.ext) - ["docx", "pdf", "md", "txt"].indexOf(b.ext));
-      extras.push({ title: niceTitle(name), kind: skill ? "skill" : "prompt", sourceId: f.id, text: `${url}/${textFile}`, downloads });
+      downloads.sort((a, b) => ORDER.indexOf(a.ext) - ORDER.indexOf(b.ext));
+      const title = skill ? skillTitle(text, "The Claude Skill") : role === "prompt" ? "Master Prompt" : niceTitle(name);
+      extras.push({ title, kind: skill ? "skill" : "prompt", sourceId: f.id, text: `${url}/${textFile}`, downloads });
     } else {
       const { name: realName, bytes } = await getDriveFile(f.id);
       const name = realName || f.name || "download";
+      const role = splitRole(name).role;
       const extMatch = name.match(/\.([a-z0-9]{1,8})$/i);
       const ext = extMatch ? extMatch[1].toLowerCase() : "bin";
-      const out = `${unique(fileSlug(name))}.${ext}`;
+      const isZip = ext === "zip" || ext === "skill";
+      // A skill zip: read the SKILL.md inside so the page can show it (with a copy button)
+      let insideMd = "";
+      if (isZip) try {
+        const entries = unzipSync(new Uint8Array(bytes), { filter: (e) => /(^|\/)SKILL\.md$/i.test(e.name) });
+        const key = Object.keys(entries).sort((a, b) => a.length - b.length)[0];
+        if (key) insideMd = strFromU8(entries[key]);
+      } catch {}
+      const isText = TEXT_EXT.test(name);
+      const text = isText ? bytes.toString("utf8") : insideMd;
+      const skill = role === "skill" || looksLikeSkill(name, text) || !!insideMd;
+      const base = unique(skill ? "claude-skill" : fileSlug(name));
+      const out = `${base}.${ext}`;
       writeIfChanged(path.join(dir, out), bytes, dry);
       keep.add(out);
-      const isText = TEXT_EXT.test(name);
-      const text = isText ? bytes.toString("utf8") : "";
-      const skill = looksLikeSkill(name, text) || (ext === "zip" && /SKILL\.md/.test(bytes.toString("latin1")));
-      extras.push({
-        title: niceTitle(name), kind: skill ? "skill" : isText ? "prompt" : "file", sourceId: f.id,
-        ...(isText ? { text: `${url}/${out}` } : {}),
-        downloads: [{ label: ext.toUpperCase(), ext, href: `${url}/${out}`, filename: name }],
-      });
+      let textHref = isText ? `${url}/${out}` : "";
+      const downloads = [{ label: isZip ? "ZIP for Claude" : ext.toUpperCase(), ext, href: `${url}/${out}`, filename: name }];
+      if (insideMd) {
+        writeIfChanged(path.join(dir, `${base}-SKILL.md`), insideMd, dry);
+        keep.add(`${base}-SKILL.md`);
+        textHref = `${url}/${base}-SKILL.md`;
+        downloads.push({ label: "SKILL.md", ext: "md", href: textHref, filename: "SKILL.md" });
+      }
+      const title = skill ? skillTitle(text, "The Claude Skill") : role === "prompt" ? "Master Prompt" : niceTitle(name);
+      extras.push({ title, kind: skill ? "skill" : isText ? "prompt" : "file", sourceId: f.id, ...(textHref ? { text: textHref } : {}), downloads });
     }
   }
   // Files that are no longer linked are removed from the website

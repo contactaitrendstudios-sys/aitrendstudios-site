@@ -16,5 +16,8 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2",
     "@google/genai": "^2.32.0"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4"
   }
 }

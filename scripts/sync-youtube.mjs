@@ -22,7 +22,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, POSTS, site, yamlStr, shortHash, getField, setField, setPrompt, getFeed, loadPosts, titleScore, setTools, toolsFromArticle } from "./lib.mjs";
-import { descriptionLinks, expandLinks, getFolderEntries, getDocText, getDocName, looksLikeSkill, saveMainDoc, mainFilesExist, saveExtras, setExtras } from "./files.mjs";
+import { descriptionLinks, expandLinks, getFolderEntries, getDocText, getDocName, looksLikeSkill, splitRole, saveMainDoc, mainFilesExist, saveExtras, setExtras } from "./files.mjs";
 import { writeArticle } from "./article-writer.mjs";
 import { getTranscript } from "./transcript.mjs";
 import { updateArticles } from "./write-articles.mjs";
@@ -68,7 +68,9 @@ const report = { updated: [], unchanged: [], created: [], "waiting for transcrip
 let rootEntries = [];
 try { rootEntries = await getFolderEntries(site.promptsFolderId); } catch (err) { report.errors.push(err.message); }
 if (site.promptsFolderId && !rootEntries.length && report.errors.length) { console.log(report.errors.join("\n")); process.exit(1); }
-const folderDocs = rootEntries.filter((e) => e.type === "doc");
+// Files straight in the folder are named "<video title>", "<video title>-masterprompt" / "-mp" or "<video title>-skill"
+const rootFiles = rootEntries.filter((e) => e.type !== "folder").map((e) => ({ ...e, ...splitRole(e.name) }));
+const folderDocs = rootFiles.filter((e) => e.type === "doc");
 const subFolders = rootEntries.filter((e) => e.type === "folder");
 const inFolder = new Set(folderDocs.map((d) => d.id));
 // Docs and sub-folders already paired with a post are not offered to other videos
@@ -83,6 +85,21 @@ function bestMatch(list, title) {
   return best;
 }
 
+// All root-folder files for one video: the best-matching name group ("<title>", "<title>-mp", "<title>-skill")
+function titleGroup(title, mine) {
+  const groups = new Map();
+  for (const f of rootFiles) {
+    if (claimed.has(f.id) && !mine.has(f.id)) continue;
+    const key = f.base.toLowerCase();
+    if (!groups.has(key)) groups.set(key, { score: titleScore(title, f.base), files: [] });
+    groups.get(key).files.push(f);
+  }
+  const ranked = [...groups.values()].sort((a, b) => b.score - a.score);
+  const [best, next] = ranked;
+  if (!best || best.score < MATCH || (next && next.score === best.score)) return [];
+  return best.files;
+}
+
 for (const v of feed) {
   if (v.isShort || /#shorts/i.test(v.title)) { report.skipped.push(`${v.title} (Short)`); continue; }
   const post = existing.get(v.id);
@@ -93,6 +110,9 @@ for (const v of feed) {
     // 1. Every file for this video: its sub-folder in the prompt folder, then everything linked in the description
     const folder = (pairedFolder && subFolders.find((f) => f.id === pairedFolder)) || bestMatch(subFolders, v.title);
     let files = folder ? (await getFolderEntries(folder.id)).filter((e) => e.type !== "folder") : [];
+    // Files straight in the prompt folder whose name (without -masterprompt/-mp/-skill) matches the title
+    const group = titleGroup(v.title, mine);
+    files = group.concat(files);
     files = files.concat(await expandLinks(descriptionLinks(v.description)));
     // A Doc that is another post's main prompt (e.g. a link to an older tutorial) is not this video's file
     const seen = new Set();
@@ -102,7 +122,7 @@ for (const v of feed) {
     let main = null, via = "";
     if (pairedDoc && (inFolder.has(pairedDoc) || files.some((f) => f.id === pairedDoc))) { main = { id: pairedDoc }; via = "paired Doc"; }
     else {
-      const m = bestMatch(folderDocs, v.title);
+      const m = group.find((f) => f.type === "doc" && f.role === "prompt") || group.find((f) => f.type === "doc" && !f.role);
       if (m) { main = m; via = `folder Doc "${m.name}"`; }
     }
     const docs = files.filter((f) => f.type === "doc");
@@ -128,6 +148,7 @@ for (const v of feed) {
     }
     if (main) claimed.add(main.id);
     if (folder) claimed.add(folder.id);
+    for (const f of group) claimed.add(f.id);
     const prompt = main ? main.text ?? (await getDocText(main.id)) : "";
 
     // New video: wait (up to WAIT_HOURS) for YouTube's captions, so the article follows the real tutorial
@@ -182,7 +203,7 @@ for (const v of feed) {
   }
 }
 
-for (const d of [...folderDocs, ...subFolders]) if (!claimed.has(d.id)) report["folder docs waiting for a video"].push(d.name);
+for (const d of [...rootFiles, ...subFolders]) if (!claimed.has(d.id)) report["folder docs waiting for a video"].push(d.name);
 
 // Upgrade auto-imported posts whose article is still the formatted description (e.g. Gemini was down)
 const articles = DRY ? { written: [], skipped: [] } : await updateArticles({ feed });
