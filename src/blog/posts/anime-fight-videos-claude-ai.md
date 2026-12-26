@@ -12,7 +12,6 @@ articleSource: transcript
 articleHash: 392e032a86c2
 promptDocx: /assets/prompts/anime-fight-videos-claude-ai.docx
 promptPdf: /assets/prompts/anime-fight-videos-claude-ai.pdf
-extraFiles: [{"title":"Claude Skill: horror cartoon","kind":"skill","sourceId":"152dQSoXWS2U1sC3fVpM1c8JnAVVCfwuM","text":"/assets/prompts/anime-fight-videos-claude-ai/claude-skill-SKILL.md","downloads":[{"label":"ZIP for Claude","ext":"zip","href":"/assets/prompts/anime-fight-videos-claude-ai/claude-skill.zip","filename":"How to Make FREE VIRAL Anime Fight Videos with Claude AI (1 Master Prompt)-skill.zip"},{"label":"SKILL.md","ext":"md","href":"/assets/prompts/anime-fight-videos-claude-ai/claude-skill-SKILL.md","filename":"SKILL.md"}]}]
 tools:
   - name: "Claude"
     url: https://claude.ai
