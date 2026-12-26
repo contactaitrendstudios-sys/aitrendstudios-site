@@ -1,4 +1,4 @@
-# Checks the YouTube channel every 15 minutes (or press "Run workflow" on GitHub to run it now). New videos with a prompt Doc in the Drive folder become posts,
+# Checks the YouTube channel every 15 minutes (or press "Run workflow" on GitHub to run it now). New videos with a prompt Doc or other files (folder or description links) become posts,
 # and edited Docs update their prompt. Any change is committed, which makes Cloudflare Pages rebuild the site.
 name: Sync YouTube master prompts
 on:

@@ -70,6 +70,44 @@ layout: layouts/base.njk
       </section>
       {% endif %}
 
+      {# Extra files: Claude skills, more prompts and other downloads (extraFiles, added by the YouTube sync) #}
+      {% for f in extraFiles %}
+      {% set fid = "file-" + loop.index %}
+      {% set ftext = f.text | fileText if f.text else "" %}
+      <section class="prompt-box file-box file-{{ f.kind }}" id="{{ fid }}" aria-labelledby="{{ fid }}-title">
+        <div class="prompt-head">
+          <div>
+            <span class="file-kind">{% if f.kind == "skill" %}Claude skill{% elif f.kind == "prompt" %}Prompt{% else %}File{% endif %}</span>
+            <h2 id="{{ fid }}-title">{{ f.title }}</h2>
+            <p class="muted">{% if f.kind == "skill" %}Download it and add it in Claude under Settings → Capabilities → Skills, or copy it into a new skill.{% elif ftext %}Free. Copy it into Claude or Gemini and follow the video.{% else %}Free download that goes with the video.{% endif %}</p>
+          </div>
+          {% if ftext %}
+          <div class="prompt-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-copy="#{{ fid }}-text">Copy {{ "skill" if f.kind == "skill" else "text" }}</button>
+          </div>
+          {% endif %}
+        </div>
+        {% if ftext %}
+        <div class="prompt-body"><pre id="{{ fid }}-text">{{ ftext }}</pre></div>
+        <div class="prompt-expand"><button type="button" data-expand>Show all</button></div>
+        {% endif %}
+        <div class="prompt-download">
+          <div class="prompt-download-text">
+            <strong>Download {{ "the skill" if f.kind == "skill" else "this file" }}</strong>
+            <span class="muted">{{ f.downloads | length }} format{{ "s" if f.downloads | length > 1 }}</span>
+          </div>
+          <div class="prompt-download-buttons">
+            {% for d in f.downloads %}
+            <a class="dl-btn" href="{{ d.href }}" download="{{ d.filename or ('AI-Trend-Studios-' + page.fileSlug + '-' + (f.title | slug) + '.' + d.ext) }}">
+              <span class="dl-icon dl-{{ d.ext }}" aria-hidden="true">{{ "W" if d.ext == "docx" else (d.ext | upper | truncate(4, true, "")) }}</span>
+              <span><b>{{ d.label }}</b><small>.{{ d.ext }} · {{ d.href | fileSize }}</small></span>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+      {% endfor %}
+
       <div class="prose">
         {{ content | safe }}
       </div>
@@ -77,6 +115,15 @@ layout: layouts/base.njk
 
     <aside class="sidebar">
       <div class="sidebar-sticky">
+        {% if extraFiles and extraFiles.length %}
+        <div class="side-card">
+          <h3>Files in this tutorial</h3>
+          <ul class="file-list">
+            {% if prompt %}<li><a href="#prompt"><span class="file-dot"></span>{{ promptTitle or "The Master Prompt" }}</a></li>{% endif %}
+            {% for f in extraFiles %}<li><a href="#file-{{ loop.index }}"><span class="file-dot file-dot-{{ f.kind }}"></span>{{ f.title }} <small>{% if f.kind == "skill" %}Claude skill{% elif f.kind == "prompt" %}Prompt{% else %}File{% endif %}</small></a></li>{% endfor %}
+          </ul>
+        </div>
+        {% endif %}
         {% if tools %}
         <div class="side-card">
           <h3>Tools used</h3>

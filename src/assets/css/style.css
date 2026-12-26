@@ -374,3 +374,17 @@ p { margin: 0 0 1em; }
 .orb-logo { animation: logo-float 6s ease-in-out infinite; }
 @keyframes logo-float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(-2deg); } }
 @media (prefers-reduced-motion: reduce) { .orb-logo { animation: none; } }
+
+/* Extra tutorial files (Claude skills, more prompts, downloads) */
+.file-kind { display: inline-block; margin-bottom: 6px; padding: 3px 9px; border-radius: 999px; font: 700 11px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; background: var(--ghost-hover); color: var(--accent-text); }
+.file-skill { border-color: rgba(255,255,255,.35); }
+.file-skill .file-kind { background: var(--accent); color: #0a2a66; }
+.dl-md, .dl-txt, .dl-json, .dl-yaml, .dl-yml { background: #3c4a63; }
+.dl-skill, .dl-zip { background: #d97757; }
+.dl-icon:not(.dl-word):not(.dl-pdf):not(.dl-md):not(.dl-txt):not(.dl-skill):not(.dl-zip) { background: #3c4a63; }
+.file-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.file-list a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 15px; }
+.file-list a:hover { background: var(--hover); }
+.file-list small { margin-left: auto; color: var(--muted); font-size: 12px; }
+.file-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.file-dot-skill { background: #d97757; } .file-dot-file { background: var(--faint); }

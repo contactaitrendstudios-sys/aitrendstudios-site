@@ -24,20 +24,31 @@ npm start          # site at http://localhost:8080
 - `tools`: tool names + links (affiliate links welcome)
 
 ## Auto-import from YouTube
-`npm run sync` reads the channel's latest videos and pulls each video's master prompt into the website
-(new videos become new posts; edited Docs update the prompt, Word and PDF files).
+`npm run sync` reads the channel's latest videos and pulls each video's files into the website
+(new videos become new posts; edited Docs and files update the post).
 
-**Where the prompt comes from (no link needed in the description):**
-1. Put a Google Doc in the master prompt folder (`promptsFolderId` in `src/_data/site.json`).
-   The folder is shared "Anyone with the link → Viewer"; Docs inside inherit that.
-2. Name the Doc the same as the YouTube title. Small differences are fine (capitals, emojis,
-   "(1 Master Prompt)", a missing word). Write it before uploading, so the page is ready when the video goes public.
-3. The first time a video matches a Doc, the pairing is saved in the post (`promptDocId`), so renaming
-   the video or the Doc later doesn't break it.
+**A tutorial can have several files**, for example a master prompt Doc **and** a Claude skill file.
+Every file is picked up and added to the post:
+- one Google Doc becomes the big **Master Prompt** box (copy button + Word/PDF/Text downloads);
+- every other file gets its own box: text files (prompts, `SKILL.md`, `.md`, `.txt`) get a copy button,
+  and every file gets download buttons (a skill Doc also downloads as `SKILL.md`; `.skill`/`.zip` files
+  download as they are). Skills are labelled "Claude skill" and listed under "Files in this tutorial".
 
-If no folder Doc matches, the first Google Doc linked in the video description is used instead (the
-"All my free master prompts" Doc, `allPromptsDocId` in site.json, is skipped). A post with no Doc found is never changed (older posts keep their current prompt until you add a Doc for them).
-Shorts and videos with no Doc are skipped, and Docs with no matching video yet are listed as "waiting for a video".
+**Where the files come from** (all shared "Anyone with the link → Viewer"):
+1. **A Drive folder linked in the video description** (easiest): put the master prompt Doc and the skill
+   file (and anything else) in one folder, and paste the folder link in the description. Every file in it is used.
+2. **Several links in the description**: each Google Doc or Drive file link is used.
+3. **The master prompt folder** (`promptsFolderId` in `src/_data/site.json`): a Doc named like the YouTube
+   title, or a **sub-folder** named like the title with all the files for that video inside.
+   Small name differences are fine (capitals, emojis, "(1 Master Prompt)", a missing word).
+
+The main prompt is the first Doc that isn't a skill (a Doc with "prompt" in its name wins). A Doc or file
+counts as a skill when its name contains "skill", it is a `.skill` file, or it starts with `SKILL.md`
+front matter (`name:` and `description:`). The "All my free master prompts" Doc (`allPromptsDocId`) is
+always skipped, and a Doc that is already another post's main prompt is not added again.
+The first time a video matches, the pairing is saved in the post (`promptDocId`, `promptFolderId`), so renaming
+the video or the Doc later doesn't break it. A file removed from the folder/description is removed from the post.
+A post with no files found is never changed. Shorts and videos with no files are skipped.
 Once the site is on GitHub, `.github/workflows/sync-youtube.yml` runs this every 15 minutes, or press
 "Run workflow" on GitHub to run it now.
 

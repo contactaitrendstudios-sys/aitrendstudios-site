@@ -39,6 +39,10 @@ export default function (eleventyConfig) {
       return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(bytes / 1024)) + " KB";
     } catch { return "download"; }
   });
+  // "/assets/prompts/x/skill.md" → the file's text (for copy boxes of extra files)
+  eleventyConfig.addFilter("fileText", (url) => {
+    try { return fs.readFileSync(path.join("src", url), "utf8").trim(); } catch { return ""; }
+  });
   eleventyConfig.addFilter("thumb", (data) =>
     data.thumbnail ? data.thumbnail : `https://i.ytimg.com/vi/${data.youtubeId}/hqdefault.jpg`
   );

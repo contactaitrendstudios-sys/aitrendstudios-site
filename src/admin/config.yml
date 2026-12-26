@@ -55,3 +55,5 @@ collections:
       - { name: articleSource, widget: hidden, required: false }
       - { name: articleHash, widget: hidden, required: false }
       - { name: promptDocId, widget: hidden, required: false }
+      - { name: promptFolderId, widget: hidden, required: false }
+      - { name: extraFiles, widget: hidden, required: false }

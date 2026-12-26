@@ -1,59 +1,31 @@
-// Sync master prompts from YouTube → website posts.
+// Sync master prompts (and any other tutorial files) from YouTube → website posts.
 //
-// A video gets its prompt from:
-//   1. the Doc it was paired with before (promptDocId in the post), or
-//   2. a Doc in the master prompt folder (site.json → promptsFolderId) named like the video title.
-//      Small differences are fine (capitals, emojis, "(1 Master Prompt)", a missing word), or
-//   3. the first Google Doc linked in the video description (except the "All my free master prompts"
-//      Doc, site.json → allPromptsDocId).
-// The pairing is then saved in the post. A post with no Doc found is never changed.
-// For every video that has a prompt Doc:
-//   • existing post (matched by youtubeId) → refresh its master prompt (+ Word/PDF) from the Doc
+// A tutorial can have several files: a master prompt Doc, a Claude skill file, and more. They come from
+//   • the Doc it was paired with before (promptDocId in the post),
+//   • the master prompt folder (site.json → promptsFolderId): a Doc named like the video title, or a
+//     sub-folder named like the video title (every file inside it is used),
+//   • links in the video description: Google Docs, Drive files and Drive folders (every file inside),
+//     except the "All my free master prompts" Doc (site.json → allPromptsDocId).
+// One Doc becomes the main master prompt box (+ Word/PDF); every other file is added to the post as an
+// extra file with its own copy box (text) and download buttons (see files.mjs).
+// For every video with at least one file:
+//   • existing post (matched by youtubeId) → refresh its prompt and files
 //   • no post yet                          → create a new post with an article written from the description
-// Shorts and videos with no Doc in the folder are skipped. Then any auto-imported post still missing an
-// AI article gets one (see write-articles.mjs). No login needed: the Doc must be shared as
-// "Anyone with the link can view". Gemini articles need GEMINI_API_KEY (optional).
+// Shorts and videos with no files are skipped; a post with no files found is never changed. Then any
+// auto-imported post still missing an AI article gets one (see write-articles.mjs). No login needed:
+// files must be shared as "Anyone with the link can view". Gemini articles need GEMINI_API_KEY (optional).
 //
 // Run:  npm run sync            (writes changes)
 //       npm run sync -- --dry-run
 
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, POSTS, site, yamlStr, shortHash, getField, setField, setPrompt, getFeed, loadPosts, getFolderDocs, titleScore, setTools, toolsFromArticle } from "./lib.mjs";
+import { ROOT, POSTS, site, yamlStr, shortHash, getField, setField, setPrompt, getFeed, loadPosts, titleScore, setTools, toolsFromArticle } from "./lib.mjs";
+import { descriptionLinks, expandLinks, getFolderEntries, getDocText, getDocName, looksLikeSkill, saveMainDoc, mainFilesExist, saveExtras, setExtras } from "./files.mjs";
 import { writeArticle } from "./article-writer.mjs";
 import { updateArticles } from "./write-articles.mjs";
 
 const DRY = process.argv.includes("--dry-run");
-
-// First Google Doc linked in a video description, skipping the "all my prompts" index Doc
-function descriptionDoc(desc = "") {
-  for (const m of desc.matchAll(/docs\.google\.com\/document\/d\/([\w-]{20,})/g))
-    if (m[1] !== site.allPromptsDocId) return m[1];
-  return null;
-}
-
-async function getDocText(docId) {
-  const res = await fetch(`https://docs.google.com/document/d/${docId}/export?format=txt`, { redirect: "follow" });
-  const type = res.headers.get("content-type") || "";
-  if (!res.ok || !type.startsWith("text/plain")) throw new Error(`Doc ${docId} is not public (HTTP ${res.status}, ${type})`);
-  return (await res.text()).replace(/^﻿/, "").replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
-}
-
-// Formatted copies of the Doc (Word + PDF), saved on the website itself
-const FILES = path.join(ROOT, "src/assets/prompts");
-const FORMATS = { docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", pdf: "application/pdf" };
-async function saveFormattedFiles(docId, slug) {
-  fs.mkdirSync(FILES, { recursive: true });
-  const saved = {};
-  for (const [ext, type] of Object.entries(FORMATS)) {
-    const res = await fetch(`https://docs.google.com/document/d/${docId}/export?format=${ext}`, { redirect: "follow" });
-    if (!res.ok || !(res.headers.get("content-type") || "").startsWith(type)) throw new Error(`Could not export Doc ${docId} as ${ext}`);
-    if (!DRY) fs.writeFileSync(path.join(FILES, `${slug}.${ext}`), Buffer.from(await res.arrayBuffer()));
-    saved[ext] = `/assets/prompts/${slug}.${ext}`;
-  }
-  return saved;
-}
-const filesExist = (slug) => Object.keys(FORMATS).every((ext) => fs.existsSync(path.join(FILES, `${slug}.${ext}`)));
 
 const guessCategory = (t) => {
   t = t.toLowerCase();
@@ -88,72 +60,111 @@ const existing = loadPosts();
 const feed = await getFeed();
 const report = { updated: [], unchanged: [], created: [], skipped: [], errors: [], "folder docs waiting for a video": [] };
 
-// Prompt folder. If it can't be read, nothing is changed this run.
-let folderDocs = [];
-try { folderDocs = await getFolderDocs(); } catch (err) { report.errors.push(err.message); }
+// Master prompt folder: Docs named like a video, and sub-folders named like a video.
+// If it can't be read, nothing is changed this run.
+let rootEntries = [];
+try { rootEntries = await getFolderEntries(site.promptsFolderId); } catch (err) { report.errors.push(err.message); }
+if (site.promptsFolderId && !rootEntries.length && report.errors.length) { console.log(report.errors.join("\n")); process.exit(1); }
+const folderDocs = rootEntries.filter((e) => e.type === "doc");
+const subFolders = rootEntries.filter((e) => e.type === "folder");
 const inFolder = new Set(folderDocs.map((d) => d.id));
-// Docs already paired with a post are not offered to other videos
-const claimed = new Set([...existing.values()].map((p) => getField(p.text, "promptDocId")).filter((id) => inFolder.has(id)));
-const MATCH = 0.75; // how similar a Doc name must be to the video title (0..1)
-function folderMatch(title) {
-  const ranked = folderDocs.filter((d) => !claimed.has(d.id))
+// Docs and sub-folders already paired with a post are not offered to other videos
+const claimed = new Set([...existing.values()].flatMap((p) => [getField(p.text, "promptDocId"), getField(p.text, "promptFolderId")]).filter(Boolean));
+const MATCH = 0.75; // how similar a Doc or folder name must be to the video title (0..1)
+function bestMatch(list, title) {
+  const ranked = list.filter((d) => !claimed.has(d.id))
     .map((d) => ({ ...d, score: titleScore(title, d.name) })).sort((a, b) => b.score - a.score);
   const [best, next] = ranked;
   if (!best || best.score < MATCH) return null;
-  if (next && next.score === best.score) return null; // two Docs fit equally well: don't guess
+  if (next && next.score === best.score) return null; // two fit equally well: don't guess
   return best;
 }
 
 for (const v of feed) {
   if (v.isShort || /#shorts/i.test(v.title)) { report.skipped.push(`${v.title} (Short)`); continue; }
   const post = existing.get(v.id);
-  const paired = post && getField(post.text, "promptDocId");
-  let docId = null, via = "";
-  if (paired && (inFolder.has(paired) || paired === descriptionDoc(v.description))) { docId = paired; via = "paired Doc"; }
-  else {
-    const m = folderMatch(v.title);
-    if (m) { docId = m.id; via = `folder Doc "${m.name}"`; }
-    else if (descriptionDoc(v.description) && !claimed.has(descriptionDoc(v.description))) { docId = descriptionDoc(v.description); via = "Doc linked in the description"; }
-  }
-  if (!docId) {
-    if (post) report.unchanged.push(`${v.title} (no Doc in the folder, left as it is)`);
-    else report.skipped.push(`${v.title} (no prompt Doc in the folder or description yet)`);
-    continue;
-  }
-  claimed.add(docId);
+  const pairedDoc = post && getField(post.text, "promptDocId");
+  const pairedFolder = post && getField(post.text, "promptFolderId");
+  const mine = new Set([pairedDoc, pairedFolder].filter(Boolean));
   try {
-    const prompt = await getDocText(docId);
+    // 1. Every file for this video: its sub-folder in the prompt folder, then everything linked in the description
+    const folder = (pairedFolder && subFolders.find((f) => f.id === pairedFolder)) || bestMatch(subFolders, v.title);
+    let files = folder ? (await getFolderEntries(folder.id)).filter((e) => e.type !== "folder") : [];
+    files = files.concat(await expandLinks(descriptionLinks(v.description)));
+    // A Doc that is another post's main prompt (e.g. a link to an older tutorial) is not this video's file
+    const seen = new Set();
+    files = files.filter((f) => !seen.has(f.id) && seen.add(f.id) && (mine.has(f.id) || !claimed.has(f.id)));
+
+    // 2. The main master prompt Doc
+    let main = null, via = "";
+    if (pairedDoc && (inFolder.has(pairedDoc) || files.some((f) => f.id === pairedDoc))) { main = { id: pairedDoc }; via = "paired Doc"; }
+    else {
+      const m = bestMatch(folderDocs, v.title);
+      if (m) { main = m; via = `folder Doc "${m.name}"`; }
+    }
+    const docs = files.filter((f) => f.type === "doc");
+    for (const f of docs) {
+      f.text = await getDocText(f.id);
+      if (!f.name) f.name = await getDocName(f.id).catch(() => "");
+    }
+    if (!main) {
+      // The first Doc that isn't a skill, preferring one with "prompt" in its name
+      const prompts = docs.filter((f) => !looksLikeSkill(f.name, f.text));
+      const pick = prompts.find((f) => /prompt/i.test(f.name)) || prompts[0];
+      if (pick) { main = pick; via = folder ? `folder "${folder.name}"` : `Doc "${pick.name || pick.id}" from the description`; }
+    }
+    const extrasIn = files.filter((f) => f.id !== main?.id);
+    if (!main && !extrasIn.length) {
+      if (post) report.unchanged.push(`${v.title} (no files found, left as it is)`);
+      else report.skipped.push(`${v.title} (no prompt Doc or files in the folder or description yet)`);
+      continue;
+    }
+    if (main) claimed.add(main.id);
+    if (folder) claimed.add(folder.id);
+    const prompt = main ? main.text ?? (await getDocText(main.id)) : "";
+
+    let slug = post?.slug;
+    if (!slug) { slug = slugify(v.title); let n = 2; while (fs.existsSync(path.join(POSTS, slug + ".md"))) slug = `${slugify(v.title)}-${n++}`; }
+    const extras = await saveExtras(extrasIn, slug, DRY);
+    const summary = `${main ? `prompt from ${via}` : "no main prompt"}${extras.length ? ` + ${extras.length} file${extras.length > 1 ? "s" : ""} (${extras.map((e) => e.title).join(", ")})` : ""}`;
+
     if (post) {
-      let next = setField(setPrompt(post.text, prompt), "promptDocId", docId);
+      let next = post.text;
+      if (main) next = setField(setPrompt(next, prompt), "promptDocId", main.id);
+      if (folder) next = setField(next, "promptFolderId", folder.id);
+      next = setExtras(next, extras);
       // Re-download Word/PDF only when the prompt changed or the files are missing
       // (PDF bytes can change on every export, which would cause needless updates)
-      if (next !== post.text || !filesExist(post.slug) || !/^promptPdf:/m.test(post.text)) {
-        const files = await saveFormattedFiles(docId, post.slug);
-        next = setField(setField(next, "promptDocx", files.docx), "promptPdf", files.pdf);
+      if (main && (setPrompt(post.text, prompt) !== post.text || !mainFilesExist(slug) || !/^promptPdf:/m.test(post.text))) {
+        const saved = await saveMainDoc(main.id, slug, DRY);
+        next = setField(setField(next, "promptDocx", saved.docx), "promptPdf", saved.pdf);
       }
       if (next === post.text) { report.unchanged.push(v.title); continue; }
       if (!DRY) fs.writeFileSync(post.file, next);
-      report.updated.push(`${v.title} → ${post.slug}.md (${prompt.length} chars + Word/PDF, from ${via})`);
+      report.updated.push(`${v.title} → ${slug}.md (${summary})`);
     } else {
-      let slug = slugify(v.title), n = 2;
-      while (fs.existsSync(path.join(POSTS, slug + ".md"))) slug = `${slugify(v.title)}-${n++}`;
-      const files = await saveFormattedFiles(docId, slug);
-      const art = await writeArticle({ title: v.title, description: v.description, prompt });
-      const text =
+      const saved = main ? await saveMainDoc(main.id, slug, DRY) : null;
+      let firstText = prompt;
+      if (!firstText) try { firstText = fs.readFileSync(path.join(ROOT, "src", extras.find((e) => e.text).text), "utf8"); } catch {}
+      const art = await writeArticle({ title: v.title, description: v.description, prompt: firstText });
+      let text =
         `---\ntitle: ${yamlStr(v.title)}\ndescription: ${yamlStr(art.metaDescription || fallbackDescription(v.description))}\n` +
         `date: ${v.published}\nyoutubeId: ${v.id}\nyoutubeTitle: ${yamlStr(v.title)}\ncategory: ${guessCategory(v.title)}\n` +
         (art.seoTitle ? `seoTitle: ${yamlStr(art.seoTitle)}\n` : "") +
-        `autoImported: true\npromptDocId: ${docId}\narticleSource: ${art.source}\narticleHash: ${shortHash(art.body)}\n` +
-        `promptDocx: ${files.docx}\npromptPdf: ${files.pdf}\n---\n\n${art.body}\n`;
-      if (!DRY) fs.writeFileSync(path.join(POSTS, slug + ".md"), setTools(setPrompt(text, prompt), toolsFromArticle(art.body)));
-      report.created.push(`${v.title} → ${slug}.md (prompt from ${via}; article: ${art.note})`);
+        `autoImported: true\n` + (main ? `promptDocId: ${main.id}\n` : "") + (folder ? `promptFolderId: ${folder.id}\n` : "") +
+        `articleSource: ${art.source}\narticleHash: ${shortHash(art.body)}\n` +
+        (saved ? `promptDocx: ${saved.docx}\npromptPdf: ${saved.pdf}\n` : "") + `---\n\n${art.body}\n`;
+      if (main) text = setPrompt(text, prompt);
+      text = setExtras(text, extras);
+      if (!DRY) fs.writeFileSync(path.join(POSTS, slug + ".md"), setTools(text, toolsFromArticle(art.body)));
+      report.created.push(`${v.title} → ${slug}.md (${summary}; article: ${art.note})`);
     }
   } catch (err) {
     report.errors.push(`${v.title}: ${err.message}`);
   }
 }
 
-for (const d of folderDocs) if (!claimed.has(d.id)) report["folder docs waiting for a video"].push(d.name);
+for (const d of [...folderDocs, ...subFolders]) if (!claimed.has(d.id)) report["folder docs waiting for a video"].push(d.name);
 
 // Upgrade auto-imported posts whose article is still the formatted description (e.g. Gemini was down)
 const articles = DRY ? { written: [], skipped: [] } : await updateArticles({ feed });

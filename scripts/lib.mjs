@@ -78,19 +78,6 @@ export function loadPosts() {
   return map;
 }
 
-// ---- Master prompt folder in Google Drive (shared "Anyone with the link", read without a key) ----
-// Returns [{ id, name }] for every Google Doc in the folder (sub-folders are ignored).
-export async function getFolderDocs(folderId = site.promptsFolderId) {
-  if (!folderId) return [];
-  const res = await fetch(`https://drive.google.com/embeddedfolderview?id=${folderId}`, { redirect: "follow" });
-  if (!res.ok) throw new Error(`Prompt folder could not be read (HTTP ${res.status}). Is it shared as "Anyone with the link"?`);
-  const html = await res.text();
-  const docs = [];
-  for (const m of html.matchAll(/docs\.google\.com\/document\/d\/([\w-]{20,})[\s\S]*?<div class="flip-entry-title">([\s\S]*?)<\/div>/g))
-    docs.push({ id: m[1], name: decode(m[2]).trim() });
-  return docs;
-}
-
 // Title matching: Doc names only need to be roughly the same as the YouTube title.
 const FILLER = new Set(["a", "an", "the", "for", "with", "and", "to", "of", "in", "on", "how", "1", "one", "master", "prompt", "free", "viral", "ai", "video", "videos", "create", "make", "your"]);
 export const titleWords = (t) =>
