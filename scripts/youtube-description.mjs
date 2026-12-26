@@ -51,8 +51,11 @@ export function withLink(desc = "", url) {
   const skip = (l) => site.allPromptsDocId && l.includes(site.allPromptsDocId);
   let i = lines.findIndex((l) => /master\s*prompt/i.test(l) && DOC_LINK.test(l) && !skip(l));
   if (i < 0) i = lines.findIndex((l) => /prompt/i.test(l) && DOC_LINK.test(l) && !skip(l));
+  // A "… master prompt:" line with no link at all gets the page link added at its end
+  const empty = lines.findIndex((l) => /master\s*prompt[^:\n]{0,40}:\s*$/i.test(l));
   let text;
   if (i >= 0) { lines[i] = lines[i].replace(DOC_LINK, url); text = lines.join("\n"); }
+  else if (empty >= 0) { lines[empty] = lines[empty].replace(/\s*$/, " ") + url; text = lines.join("\n"); }
   else text = `${LINE} ${url}\n\n${desc}`.trimEnd();
   return text.length <= 5000 ? text : null; // YouTube limit
 }
