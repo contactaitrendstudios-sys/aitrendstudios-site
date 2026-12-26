@@ -39,7 +39,7 @@ Every file is picked up and added to the post:
 1. **A Drive folder linked in the video description** (easiest): put the master prompt Doc and the skill
    file (and anything else) in one folder, and paste the folder link in the description. Every file in it is used.
 2. **Several links in the description**: each Google Doc or Drive file link is used.
-3. **The master prompt folder** (`promptsFolderId` in `src/_data/site.json`): a Doc named like the YouTube
+3. **The master prompt folder** "AI Trend Studios - Master Prompts" in the contactaitrendstudios@gmail.com Drive (https://drive.google.com/drive/folders/1JCLu1JSBLfT7Ws0CYGj8LJrzP3IvqjHM, `promptsFolderId` in `src/_data/site.json`): a Doc named like the YouTube
    title, or a **sub-folder** named like the title with all the files for that video inside.
    Small name differences are fine (capitals, emojis, "(1 Master Prompt)", a missing word).
 
