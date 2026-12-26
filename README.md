@@ -1,7 +1,8 @@
 # AI Trend Studios website
 
 Landing page + master prompt blog for the AI Trend Studios YouTube channel (@AITrendStudios), built with Eleventy.
-Hosting: free on Cloudflare Pages at https://aitrendstudios.pages.dev (a custom domain can be added later).
+Live at https://aitrendstudios.com (free Cloudflare Pages hosting; also https://aitrendstudios.pages.dev).
+The domain is registered at Hostinger; its DNS (nameservers) is on Cloudflare (same account as Pages).
 Started as a copy of the AI IftiStudios site; it is a separate project with its own accounts
 (GitHub, Cloudflare and Web3Forms all use contactaitrendstudios@gmail.com).
 
@@ -77,5 +78,5 @@ Using AI Trend Studios' own accounts only (never the other channels' accounts):
 2. Cloudflare → Workers & Pages → connect the repo: build `npm run build`, output `_site`, variable `NODE_VERSION=22`.
 3. Web3Forms: create a key for contactaitrendstudios@gmail.com, put it in `web3formsKey` and the email in `email` (site.json).
 4. GitHub secrets `GEMINI_API_KEY` (Google AI Studio) and `SUPADATA_API_KEY` (supadata.ai) for transcript-based articles; optional Drive folder ID in `promptsFolderId`.
-5. Optional: GitHub OAuth app for the `/admin` dashboard (callback `https://aitrendstudios.pages.dev/api/callback`),
+5. Optional: GitHub OAuth app for the `/admin` dashboard (callback `https://aitrendstudios.com/api/callback`),
    with `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` in Cloudflare.
