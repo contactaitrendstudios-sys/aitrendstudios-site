@@ -3,6 +3,8 @@
 #    description) become posts. The transcript comes from Supadata (asked once an hour for up to 6 hours
 #    after upload); Gemini writes the article from it, or from the description if no transcript comes.
 # 2. The posts are committed, and Cloudflare Pages publishes them in about a minute.
+# 3. youtube-description.mjs: once a new page is live, its link is put at the top of the video's
+#    YouTube description (once per video; needs the YT_* secrets from scripts/youtube-auth.mjs).
 name: Sync YouTube master prompts
 on:
   schedule:
@@ -20,6 +22,9 @@ jobs:
       # GitHub → Settings → Secrets and variables → Actions
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,4 +45,14 @@ jobs:
             git push
           else
             echo "No new pages"
+          fi
+      - name: Add the page link to new videos' descriptions
+        if: always()
+        run: |
+          node scripts/youtube-description.mjs
+          if [ -n "$(git status --porcelain src/blog/posts)" ]; then
+            git add src/blog/posts
+            git commit -m "Mark YouTube descriptions as linked"
+            git pull --rebase
+            git push
           fi

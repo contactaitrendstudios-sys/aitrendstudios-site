@@ -65,6 +65,21 @@ A post with no files found is never changed. Shorts and videos with no files are
 Once the site is on GitHub, `.github/workflows/sync-youtube.yml` runs this every 15 minutes, or press
 "Run workflow" on GitHub to run it now.
 
+## Blog link in the YouTube description (automatic)
+After a new page is live, the pipeline swaps the **master prompt link** in the video's description for the page
+link: the first line that mentions "master prompt" and has a Google Docs/Drive link keeps its words, only the
+link changes (e.g. `Free anime fight master prompt: https://aitrendstudios.com/blog/<post>/`). If there is no
+such line, `📃 Free master prompt + step-by-step guide: <link>` is added as the first line instead.
+The rest of the description, title, tags and category stay as they are. Each video is edited once
+(`descriptionLinked: true` in the post); if the link is already in the description, nothing is changed.
+- Code: `scripts/youtube-description.mjs` (`--dry-run` to preview).
+- Access: Google Cloud project `ai-trend-studios-site` (contactaitrendstudios@gmail.com), OAuth client
+  "YouTube description updater", app published "In production". GitHub secrets `YT_CLIENT_ID`,
+  `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
+- The token belongs to the channel owner iffisatti100@gmail.com, brand account "Yellow Door English"
+  (= the AI Trend Studios channel). To renew it: `node --env-file=.env scripts/youtube-auth.mjs` with
+  `YT_CHANNEL_ID=UC9U2_TnjuCEG9nqGE6oG9NA`, then pick "Yellow Door English" (it refuses any other channel).
+
 ## Auto-written articles (Gemini + video transcript, free)
 New posts get an article written by Gemini from the **video transcript** (main source), the description
 and the master prompt.
