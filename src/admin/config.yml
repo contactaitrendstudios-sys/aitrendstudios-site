@@ -3,7 +3,7 @@
 # Local: run `npm run cms` in one terminal and `npm start` in another, then open localhost:8080/admin
 backend:
   name: github
-  repo: OWNER/aitrendstudios-site
+  repo: contactaitrendstudios-sys/aitrendstudios-site
   branch: main
   # GitHub login runs on Cloudflare (functions/api/auth.js and callback.js)
   base_url: https://aitrendstudios.pages.dev

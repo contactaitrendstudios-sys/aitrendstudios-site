@@ -73,7 +73,7 @@ upgraded automatically on a later run. Articles you edit yourself are never repl
 
 ## Hosting (Cloudflare Pages)
 Using AI Trend Studios' own accounts only (never the other channels' accounts):
-1. Create a GitHub repo `aitrendstudios-site` and push this folder. Then set `repo:` in `src/admin/config.yml`.
+1. GitHub repo: https://github.com/contactaitrendstudios-sys/aitrendstudios-site (public, account contactaitrendstudios-sys). This folder logs in with `GH_CONFIG_DIR=~/.config/gh-aitrendstudios` (set per repo in git config).
 2. Cloudflare → Workers & Pages → connect the repo: build `npm run build`, output `_site`, variable `NODE_VERSION=22`.
 3. Web3Forms: create a key for contactaitrendstudios@gmail.com, put it in `web3formsKey` and the email in `email` (site.json).
 4. GitHub secrets `GEMINI_API_KEY` (Google AI Studio) and `SUPADATA_API_KEY` (supadata.ai) for transcript-based articles; optional Drive folder ID in `promptsFolderId`.
