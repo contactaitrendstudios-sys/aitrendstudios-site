@@ -13,6 +13,7 @@ import fs from "node:fs";
 import { pathToFileURL } from "node:url";
 import { getField, setField, getPrompt, getBody, setBody, shortHash, yamlStr, getFeed, loadPosts, setTools, toolsFromArticle } from "./lib.mjs";
 import { writeArticle } from "./article-writer.mjs";
+import { getTranscript } from "./transcript.mjs";
 
 export async function updateArticles({ only = [], all = false, dry = false, feed } = {}) {
   const posts = loadPosts();
@@ -29,19 +30,25 @@ export async function updateArticles({ only = [], all = false, dry = false, feed
     if (only.length && !named) continue;
     if (getField(text, "articleLocked") === "true") { report.skipped.push(`${slug}: locked`); continue; }
     if (editedByYou) { report.skipped.push(`${slug}: you edited this article, leaving it alone`); continue; }
-    if (source === "ai") { if (named) report.skipped.push(`${slug}: already has an AI article`); continue; }
+    if (source === "transcript" || source === "video" || source === "manual") { if (named) report.skipped.push(`${slug}: already has a full article`); continue; }
     if (!source && !named && !all && getField(text, "autoImported") !== "true") continue; // hand-made post: only when asked
-    if (source === "description" && !process.env.GEMINI_API_KEY) continue; // nothing better to offer yet
+    if (!process.env.GEMINI_API_KEY) continue; // nothing better to offer yet
 
     const video = videos.get(id);
     if (!video?.description) { report.skipped.push(`${slug}: video description not found in the YouTube feed`); continue; }
+
+    // "ai" articles (Gemini, from the description) stay as they are unless you name the post.
+    // "description" articles (Gemini was unavailable) are upgraded on a later run.
+    if (source === "ai" && !named && !all) continue;
+    const transcript = await getTranscript(id, { force: named });
 
     const result = await writeArticle({
       title: getField(text, "youtubeTitle") || getField(text, "title"),
       description: video.description,
       prompt: getPrompt(text),
+      transcript,
     });
-    if (source === "description" && result.source !== "ai") { report.skipped.push(`${slug}: ${result.note}`); continue; }
+    if (result.source === "description" || (source === "ai" && result.source === "ai")) { report.skipped.push(`${slug}: ${result.note}`); continue; }
 
     let next = setBody(text, result.body);
     next = setTools(next, toolsFromArticle(result.body)); // sidebar matches the article

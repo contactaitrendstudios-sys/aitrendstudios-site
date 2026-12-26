@@ -1,5 +1,8 @@
-# Checks the YouTube channel every 15 minutes (or press "Run workflow" on GitHub to run it now). New videos with a prompt Doc or other files (folder or description links) become posts,
-# and edited Docs update their prompt. Any change is committed, which makes Cloudflare Pages rebuild the site.
+# New video → tutorial page, every 15 minutes (or press "Run workflow" on GitHub).
+# 1. sync-youtube.mjs: new videos with a master prompt Doc or other files (Drive folder or links in the
+#    description) become posts. The transcript comes from Supadata (asked once an hour for up to 6 hours
+#    after upload); Gemini writes the article from it, or from the description if no transcript comes.
+# 2. The posts are committed, and Cloudflare Pages publishes them in about a minute.
 name: Sync YouTube master prompts
 on:
   schedule:
@@ -7,27 +10,34 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+concurrency:
+  group: sync-youtube
+  cancel-in-progress: false
 jobs:
   sync:
     runs-on: ubuntu-latest
+    env:
+      # GitHub → Settings → Secrets and variables → Actions
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm ci
-      - run: node scripts/sync-youtube.mjs
-        env:
-          # Free key from Google AI Studio, stored in GitHub → Settings → Secrets → Actions
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      - name: Commit changes
+      - name: Import new videos and write articles
+        run: node scripts/sync-youtube.mjs
+      - name: Publish new pages
+        if: always()
         run: |
-          if [ -n "$(git status --porcelain src/blog/posts src/assets/prompts)" ]; then
-            git config user.name "aitrendstudios-bot"
-            git config user.email "actions@users.noreply.github.com"
-            git add src/blog/posts src/assets/prompts
+          git config user.name "aitrendstudios-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -n "$(git status --porcelain src/blog/posts src/assets/prompts cache)" ]; then
+            git add -A src/blog/posts src/assets/prompts cache
             git commit -m "Sync master prompts from YouTube"
+            git pull --rebase
             git push
           else
-            echo "No changes"
+            echo "No new pages"
           fi

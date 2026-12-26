@@ -52,14 +52,19 @@ A post with no files found is never changed. Shorts and videos with no files are
 Once the site is on GitHub, `.github/workflows/sync-youtube.yml` runs this every 15 minutes, or press
 "Run workflow" on GitHub to run it now.
 
-## Auto-written articles (Gemini, free)
-New posts get an article written by Gemini from the video description and master prompt.
-1. Create a free API key at https://aistudio.google.com (Get API key).
-2. Local: copy `.env.example` to `.env` and paste the key after `GEMINI_API_KEY=`.
-   GitHub: Settings → Secrets and variables → Actions → New secret named `GEMINI_API_KEY`.
-3. `npm run articles -- --all` upgrades existing posts to AI articles.
+## Auto-written articles (Gemini + video transcript, free)
+New posts get an article written by Gemini from the **video transcript** (main source), the description
+and the master prompt.
+1. **Transcript (Supadata):** YouTube blocks caption requests from GitHub's servers, so the free service
+   https://supadata.ai reads the captions (free plan: 100 transcripts a month). Captions can take a while
+   after upload: a new video is asked again once an hour for up to 6 hours, then the article is written from
+   the description. Found transcripts are kept in `cache/transcripts/`, so each video costs one credit only.
+2. **Article (Gemini):** free API key from https://aistudio.google.com (Get API key).
+3. Local: copy `.env.example` to `.env` and paste both keys. GitHub: Settings → Secrets and variables →
+   Actions → secrets `GEMINI_API_KEY` and `SUPADATA_API_KEY`.
+4. `npm run articles -- --all` upgrades existing posts; `npm run articles -- <post-name>` rewrites one post.
 
-Without a key (or if Gemini fails) the post uses your formatted YouTube description instead, and is
+Without keys (or if Gemini fails) the post uses your formatted YouTube description instead, and is
 upgraded automatically on a later run. Articles you edit yourself are never replaced, and the
 "Lock this article" switch in the dashboard blocks rewrites completely. Model: `articleWriter` in site.json.
 
@@ -71,6 +76,6 @@ Using AI Trend Studios' own accounts only (never the other channels' accounts):
 1. Create a GitHub repo `aitrendstudios-site` and push this folder. Then set `repo:` in `src/admin/config.yml`.
 2. Cloudflare → Workers & Pages → connect the repo: build `npm run build`, output `_site`, variable `NODE_VERSION=22`.
 3. Web3Forms: create a key for contactaitrendstudios@gmail.com, put it in `web3formsKey` and the email in `email` (site.json).
-4. Optional: GEMINI_API_KEY secret on GitHub for AI-written articles; Drive folder ID in `promptsFolderId`.
+4. GitHub secrets `GEMINI_API_KEY` (Google AI Studio) and `SUPADATA_API_KEY` (supadata.ai) for transcript-based articles; optional Drive folder ID in `promptsFolderId`.
 5. Optional: GitHub OAuth app for the `/admin` dashboard (callback `https://aitrendstudios.pages.dev/api/callback`),
    with `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` in Cloudflare.

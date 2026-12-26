@@ -61,6 +61,7 @@ export async function getFeed() {
     id: tag(e, "yt:videoId"),
     title: tag(e, "title"),
     published: tag(e, "published").slice(0, 10),
+    publishedAt: tag(e, "published"),
     description: tag(e, "media:description"),
     isShort: /<link[^>]+href="https:\/\/www\.youtube\.com\/shorts\//.test(e),
   }));

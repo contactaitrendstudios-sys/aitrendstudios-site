@@ -13,7 +13,8 @@
 //   • no post yet                          → create a new post with an article written from the description
 // Shorts and videos with no files are skipped; a post with no files found is never changed. Then any
 // auto-imported post still missing an AI article gets one (see write-articles.mjs). No login needed:
-// files must be shared as "Anyone with the link can view". Gemini articles need GEMINI_API_KEY (optional).
+// files must be shared as "Anyone with the link can view". Articles: Gemini (GEMINI_API_KEY) writes them from
+// the video transcript (Supadata, SUPADATA_API_KEY); without keys the formatted description is used.
 //
 // Run:  npm run sync            (writes changes)
 //       npm run sync -- --dry-run
@@ -23,9 +24,11 @@ import path from "node:path";
 import { ROOT, POSTS, site, yamlStr, shortHash, getField, setField, setPrompt, getFeed, loadPosts, titleScore, setTools, toolsFromArticle } from "./lib.mjs";
 import { descriptionLinks, expandLinks, getFolderEntries, getDocText, getDocName, looksLikeSkill, saveMainDoc, mainFilesExist, saveExtras, setExtras } from "./files.mjs";
 import { writeArticle } from "./article-writer.mjs";
+import { getTranscript } from "./transcript.mjs";
 import { updateArticles } from "./write-articles.mjs";
 
 const DRY = process.argv.includes("--dry-run");
+const WAIT_HOURS = 6; // how long a new video waits for its transcript before the article is written from the description
 
 const guessCategory = (t) => {
   t = t.toLowerCase();
@@ -58,7 +61,7 @@ const fallbackDescription = (d) => {
 
 const existing = loadPosts();
 const feed = await getFeed();
-const report = { updated: [], unchanged: [], created: [], skipped: [], errors: [], "folder docs waiting for a video": [] };
+const report = { updated: [], unchanged: [], created: [], "waiting for transcript": [], skipped: [], errors: [], "folder docs waiting for a video": [] };
 
 // Master prompt folder: Docs named like a video, and sub-folders named like a video.
 // If it can't be read, nothing is changed this run.
@@ -123,6 +126,17 @@ for (const v of feed) {
     if (folder) claimed.add(folder.id);
     const prompt = main ? main.text ?? (await getDocText(main.id)) : "";
 
+    // New video: wait (up to WAIT_HOURS) for YouTube's captions, so the article follows the real tutorial
+    let transcript = null;
+    if (!post) {
+      transcript = DRY ? null : await getTranscript(v.id);
+      const ageHours = (Date.now() - Date.parse(v.publishedAt)) / 3_600_000;
+      if (!transcript && process.env.SUPADATA_API_KEY && ageHours < WAIT_HOURS) {
+        report["waiting for transcript"].push(`${v.title} (uploaded ${ageHours.toFixed(1)} h ago; after ${WAIT_HOURS} h the article is written from the description)`);
+        continue;
+      }
+    }
+
     let slug = post?.slug;
     if (!slug) { slug = slugify(v.title); let n = 2; while (fs.existsSync(path.join(POSTS, slug + ".md"))) slug = `${slugify(v.title)}-${n++}`; }
     const extras = await saveExtras(extrasIn, slug, DRY);
@@ -146,7 +160,7 @@ for (const v of feed) {
       const saved = main ? await saveMainDoc(main.id, slug, DRY) : null;
       let firstText = prompt;
       if (!firstText) try { firstText = fs.readFileSync(path.join(ROOT, "src", extras.find((e) => e.text).text), "utf8"); } catch {}
-      const art = await writeArticle({ title: v.title, description: v.description, prompt: firstText });
+      const art = await writeArticle({ title: v.title, description: v.description, prompt: firstText, transcript });
       let text =
         `---\ntitle: ${yamlStr(v.title)}\ndescription: ${yamlStr(art.metaDescription || fallbackDescription(v.description))}\n` +
         `date: ${v.published}\nyoutubeId: ${v.id}\nyoutubeTitle: ${yamlStr(v.title)}\ncategory: ${guessCategory(v.title)}\n` +

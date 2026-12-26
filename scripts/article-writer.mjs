@@ -6,24 +6,24 @@ import { site } from "./lib.mjs";
 
 const MODEL = site.articleWriter?.model || "gemini-3.8-flash";
 
-const SYSTEM = `You write blog articles for AI Trend Studios, a YouTube channel that teaches people to create AI videos with free tools and "master prompts".
+const SYSTEM = `You write blog articles for AI Trend Studios, a YouTube channel that teaches people to create viral AI videos and gives away a free "master prompt" with each one.
 
 Each article sits on a page directly under the video and the master prompt (which has its own Copy and Download buttons). Your article is the written guide that goes with them.
 
-Voice: calm, friendly and practical, like a creator walking a friend through their screen. Plain English, short paragraphs, second person ("you"). No hype words such as "game-changer", "revolutionary" or "unleash".
+Sources: the video transcript (when there is one), the video description and the master prompt. The transcript is the main source: follow what the creator actually does on screen, in order (tools, settings, clicks, tips). Use only facts from these sources. Never invent tools, settings, prices, credit numbers or results. Auto-captions garble names ("claw AI" = Claude, "Chad GBD" = ChatGPT, "Gro" = Grok, "nanobano" = Nano Banana): correct obvious ones, and if a model or version name is unclear, describe it neutrally instead of guessing a version number. For sponsored or tool-specific videos, describe the tool as shown, with no extra praise, affiliate claims, sale dates or discount codes. If the video shows real people, say clearly that the result is fictional.
 
-Facts: use only what is in the video title, the description and the master prompt. Never invent tools, model names, settings, prices, numbers or results. If a detail is not given, keep that part general instead of guessing.
+Voice: friendly and practical, second person ("you"), short paragraphs, plain English. No hype words such as "game-changer", "revolutionary" or "unleash".
 
 Structure (Markdown, no H1, the page already shows the title):
-1. Two short intro paragraphs: what the reader will make and why this style is popular.
+1. Two short intro paragraphs: what the reader will make and why the trend works.
 2. "## What you'll make": 3-5 bullet points.
-3. "## What you need": the tools mentioned, one bullet each with what it is used for.
-4. "## Step-by-step": numbered "### Step N: ..." sections that follow the workflow in the description. Tell readers to copy the master prompt above, not to look for a link.
-5. "## Tips for better results": 3-5 bullets drawn from the description and the master prompt.
+3. "## What you need": one bullet per real tool, formatted exactly "- **Tool name**: what it is used for". Only software or tools, never accounts or hardware.
+4. "## Step-by-step": "### Step N: ..." sections that follow the video's workflow in order. Tell readers to copy the master prompt "from the box above".
+5. "## Tips for better results": 3-5 bullets from the transcript or the master prompt.
 6. "## FAQ": 3 questions a beginner would ask, each as "### Question?" with a 1-3 sentence answer.
-7. One closing line inviting readers to watch the full video and leave a comment.
+7. One closing line inviting readers to watch the full video above and leave a comment.
 
-Length: 700-1,100 words. Do not paste the master prompt itself, and include no URLs or hashtags.`;
+Length: 900-1,300 words. Do not paste the master prompt itself, and include no URLs or hashtags.`;
 
 const SCHEMA = {
   type: "object",
@@ -37,10 +37,11 @@ const SCHEMA = {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function askGemini({ title, description, prompt }) {
+async function askGemini({ title, description, prompt, transcript }) {
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
   const contents =
     `VIDEO TITLE:\n${title}\n\nVIDEO DESCRIPTION:\n${description || "(none)"}\n\n` +
+    (transcript ? `VIDEO TRANSCRIPT (auto-captions, main source):\n${transcript}\n\n` : "") +
     `MASTER PROMPT (for context only, do not paste it):\n${prompt || "(none)"}`;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
@@ -56,7 +57,7 @@ async function askGemini({ title, description, prompt }) {
       const usage = { input: u.promptTokenCount || 0, output: (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0), thinking: u.thoughtsTokenCount || 0 };
       // Markdown only treats "-" / "*" as bullets; models sometimes use "•"
       data.article = String(data.article).replace(/^[ \t]*[•●▪◦][ \t]+/gm, "- ");
-      return { article: data.article.trim(), metaDescription: String(data.metaDescription || "").trim(), seoTitle: String(data.seoTitle || "").trim(), words, usage };
+      return { article: data.article.trim(), metaDescription: String(data.metaDescription || "").trim(), seoTitle: String(data.seoTitle || "").trim(), words, usage, basis: transcript ? "transcript" : "description" };
     } catch (err) {
       const status = err?.status;
       // Free tier has per-minute limits: wait and retry on 429 / temporary errors
@@ -106,15 +107,19 @@ export function formatDescription(desc) {
   return md;
 }
 
-/** Returns { body, source: "ai" | "description", metaDescription?, note } */
-export async function writeArticle({ title, description, prompt }) {
+/**
+ * Returns { body, source, metaDescription?, seoTitle?, note }.
+ * source: "transcript" (Gemini + captions), "ai" (Gemini, description only)
+ *         or "description" (no Gemini: the description itself, upgraded on a later run).
+ */
+export async function writeArticle({ title, description, prompt, transcript }) {
   if (process.env.GEMINI_API_KEY) {
     try {
-      const r = await askGemini({ title, description, prompt });
+      const r = await askGemini({ title, description, prompt, transcript });
       const t = r.usage;
       return {
-        body: r.article, metaDescription: r.metaDescription, seoTitle: r.seoTitle, source: "ai", usage: t,
-        note: `Gemini (${MODEL}), ${r.words} words, ${t.input.toLocaleString()} input + ${t.output.toLocaleString()} output tokens`,
+        body: r.article, metaDescription: r.metaDescription, seoTitle: r.seoTitle, source: r.basis === "description" ? "ai" : r.basis, usage: t,
+        note: `Gemini (${MODEL}) from the ${r.basis}, ${r.words} words, ${t.input.toLocaleString()} input + ${t.output.toLocaleString()} output tokens`,
       };
     } catch (err) {
       return { body: formatDescription(description), source: "description", note: `Gemini failed (${err.message}), used formatted description` };
