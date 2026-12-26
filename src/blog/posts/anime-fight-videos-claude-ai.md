@@ -20,6 +20,7 @@ tools:
   - name: "Google Flow"
     url: https://labs.google/flow
     note: "Video clips"
+descriptionLinked: true
 prompt: |-
   Anime Fight Film: Master Prompt
   Copy everything below this line into Claude.
