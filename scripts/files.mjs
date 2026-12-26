@@ -106,8 +106,31 @@ const niceTitle = (name) => String(name).replace(/\.[a-z0-9]{1,8}$/i, "").replac
 export function splitRole(name = "") {
   const noExt = String(name).replace(/\.(zip|skill|md|txt|docx?|pdf)$/i, "");
   const m = noExt.match(/^(.*?)[\s_\-–—:]+(skill|master[\s_-]*prompt|mp)$/i);
-  if (!m || !m[1].trim()) return { base: noExt.trim(), role: "" };
-  return { base: m[1].trim(), role: /skill/i.test(m[2]) ? "skill" : "prompt" };
+  const ext = (String(name).match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase();
+  const isZip = ext === "zip" || ext === "skill"; // a zip is always a skill
+  if (m && m[1].trim()) return { base: m[1].trim(), role: isZip || /skill/i.test(m[2]) ? "skill" : "prompt" };
+  // No suffix: the file type decides (a zip / .skill is a skill, a Word file is a master prompt)
+  return { base: noExt.trim(), role: ext === "zip" || ext === "skill" ? "skill" : ext === "docx" || ext === "doc" ? "prompt" : "" };
+}
+
+// Plain text of an uploaded Word file (.docx): paragraphs, line breaks and tabs kept
+export function docxText(bytes) {
+  const xml = strFromU8(unzipSync(new Uint8Array(bytes), { filter: (e) => e.name === "word/document.xml" })["word/document.xml"] || new Uint8Array());
+  return decode(xml.replace(/<w:tab\/>/g, "\t").replace(/<w:br[^>]*\/>/g, "\n").replace(/<\/w:p>/g, "\n").replace(/<[^>]+>/g, ""))
+    .replace(/\n{3,}/g, "\n\n").trim();
+}
+
+// Main prompt from an uploaded Word file: { text, bytes }
+export async function getDocxFile(fileId) {
+  const { bytes } = await getDriveFile(fileId);
+  return { text: docxText(bytes), bytes };
+}
+// Saves an uploaded Word main prompt as /assets/prompts/<slug>.docx (there is no PDF copy for these)
+export function saveMainDocx(bytes, slug, dry) {
+  const out = path.join(FILES, `${slug}.docx`);
+  writeIfChanged(out, bytes, dry);
+  if (!dry) fs.rmSync(path.join(FILES, `${slug}.pdf`), { force: true });
+  return { docx: `/assets/prompts/${slug}.docx` };
 }
 
 // SKILL.md needs front matter with a name and a description; add it when the Doc has none
@@ -196,13 +219,16 @@ export async function saveExtras(files, slug, dry) {
         if (key) insideMd = strFromU8(entries[key]);
       } catch {}
       const isText = TEXT_EXT.test(name);
-      const text = isText ? bytes.toString("utf8") : insideMd;
+      const isDocx = ext === "docx";
+      let text = isText ? bytes.toString("utf8") : insideMd;
+      if (isDocx) try { text = docxText(bytes); } catch {}
       const skill = role === "skill" || looksLikeSkill(name, text) || !!insideMd;
       const base = unique(skill ? "claude-skill" : fileSlug(name));
       const out = `${base}.${ext}`;
       writeIfChanged(path.join(dir, out), bytes, dry);
       keep.add(out);
       let textHref = isText ? `${url}/${out}` : "";
+      if (isDocx && text) { writeIfChanged(path.join(dir, `${base}.txt`), text + "\n", dry); keep.add(`${base}.txt`); textHref = `${url}/${base}.txt`; }
       const downloads = [{ label: isZip ? "ZIP for Claude" : ext.toUpperCase(), ext, href: `${url}/${out}`, filename: name }];
       if (insideMd) {
         writeIfChanged(path.join(dir, `${base}-SKILL.md`), insideMd, dry);
@@ -211,7 +237,7 @@ export async function saveExtras(files, slug, dry) {
         downloads.push({ label: "SKILL.md", ext: "md", href: textHref, filename: "SKILL.md" });
       }
       const title = skill ? skillTitle(text, "The Claude Skill") : role === "prompt" ? "Master Prompt" : niceTitle(name);
-      extras.push({ title, kind: skill ? "skill" : isText ? "prompt" : "file", sourceId: f.id, ...(textHref ? { text: textHref } : {}), downloads });
+      extras.push({ title, kind: skill ? "skill" : isText || isDocx ? "prompt" : "file", sourceId: f.id, ...(textHref ? { text: textHref } : {}), downloads });
     }
   }
   // Files that are no longer linked are removed from the website

@@ -22,7 +22,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, POSTS, site, yamlStr, shortHash, getField, setField, setPrompt, getFeed, loadPosts, titleScore, setTools, toolsFromArticle } from "./lib.mjs";
-import { descriptionLinks, expandLinks, getFolderEntries, getDocText, getDocName, looksLikeSkill, splitRole, saveMainDoc, mainFilesExist, saveExtras, setExtras } from "./files.mjs";
+import { descriptionLinks, expandLinks, getFolderEntries, getDocText, getDocName, looksLikeSkill, splitRole, saveMainDoc, saveMainDocx, getDocxFile, mainFilesExist, saveExtras, setExtras } from "./files.mjs";
 import { writeArticle } from "./article-writer.mjs";
 import { getTranscript } from "./transcript.mjs";
 import { updateArticles } from "./write-articles.mjs";
@@ -120,11 +120,14 @@ for (const v of feed) {
 
     // 2. The main master prompt Doc
     let main = null, via = "";
-    if (pairedDoc && (inFolder.has(pairedDoc) || files.some((f) => f.id === pairedDoc))) { main = { id: pairedDoc }; via = "paired Doc"; }
+    if (pairedDoc && (inFolder.has(pairedDoc) || files.some((f) => f.id === pairedDoc))) { main = files.find((f) => f.id === pairedDoc) || { id: pairedDoc }; via = "paired Doc"; }
     else {
-      const m = group.find((f) => f.type === "doc" && f.role === "prompt") || group.find((f) => f.type === "doc" && !f.role);
-      if (m) { main = m; via = `folder Doc "${m.name}"`; }
+      // Main prompt: a Google Doc named "<title>-mp"/"-masterprompt" or just "<title>", else an uploaded Word file
+      const m = group.find((f) => f.type === "doc" && f.role === "prompt") || group.find((f) => f.type === "doc" && !f.role)
+        || group.find((f) => f.type === "file" && f.role === "prompt" && /\.docx$/i.test(f.name));
+      if (m) { main = m; via = `folder ${m.type === "doc" ? "Doc" : "Word file"} "${m.name}"`; }
     }
+    if (main?.type === "file") { const d = await getDocxFile(main.id); main.text = d.text; main.bytes = d.bytes; }
     const docs = files.filter((f) => f.type === "doc");
     for (const f of docs) {
       f.text = await getDocText(f.id);
@@ -174,7 +177,10 @@ for (const v of feed) {
       next = setExtras(next, extras);
       // Re-download Word/PDF only when the prompt changed or the files are missing
       // (PDF bytes can change on every export, which would cause needless updates)
-      if (main && (setPrompt(post.text, prompt) !== post.text || !mainFilesExist(slug) || !/^promptPdf:/m.test(post.text))) {
+      if (main?.bytes) { // uploaded Word file: keep it as the Word download, no PDF
+        const saved = saveMainDocx(main.bytes, slug, DRY);
+        next = setField(next, "promptDocx", saved.docx).replace(/^promptPdf:[^\n]*\n/m, "");
+      } else if (main && (setPrompt(post.text, prompt) !== post.text || !mainFilesExist(slug) || !/^promptPdf:/m.test(post.text))) {
         const saved = await saveMainDoc(main.id, slug, DRY);
         next = setField(setField(next, "promptDocx", saved.docx), "promptPdf", saved.pdf);
       }
@@ -182,7 +188,7 @@ for (const v of feed) {
       if (!DRY) fs.writeFileSync(post.file, next);
       report.updated.push(`${v.title} → ${slug}.md (${summary})`);
     } else {
-      const saved = main ? await saveMainDoc(main.id, slug, DRY) : null;
+      const saved = main?.bytes ? saveMainDocx(main.bytes, slug, DRY) : main ? await saveMainDoc(main.id, slug, DRY) : null;
       let firstText = prompt;
       if (!firstText) try { firstText = fs.readFileSync(path.join(ROOT, "src", extras.find((e) => e.text).text), "utf8"); } catch {}
       const art = await writeArticle({ title: v.title, description: v.description, prompt: firstText, transcript });
@@ -192,7 +198,7 @@ for (const v of feed) {
         (art.seoTitle ? `seoTitle: ${yamlStr(art.seoTitle)}\n` : "") +
         `autoImported: true\n` + (main ? `promptDocId: ${main.id}\n` : "") + (folder ? `promptFolderId: ${folder.id}\n` : "") +
         `articleSource: ${art.source}\narticleHash: ${shortHash(art.body)}\n` +
-        (saved ? `promptDocx: ${saved.docx}\npromptPdf: ${saved.pdf}\n` : "") + `---\n\n${art.body}\n`;
+        (saved ? `promptDocx: ${saved.docx}\n` + (saved.pdf ? `promptPdf: ${saved.pdf}\n` : "") : "") + `---\n\n${art.body}\n`;
       if (main) text = setPrompt(text, prompt);
       text = setExtras(text, extras);
       if (!DRY) fs.writeFileSync(path.join(POSTS, slug + ".md"), setTools(text, toolsFromArticle(art.body)));
