@@ -12,7 +12,7 @@ articleSource: transcript
 articleHash: be2f40cfb37d
 promptDocx: /assets/prompts/2d-horror-animation-claude-ai.docx
 promptPdf: /assets/prompts/2d-horror-animation-claude-ai.pdf
-extraFiles: [{"title":"Claude Skill: horror cartoon","kind":"skill","sourceId":"1f8oT_v5U01qfBNbHjJnK_yDKWtbHSozb","text":"/assets/prompts/2d-horror-animation-claude-ai/claude-skill-SKILL.md","downloads":[{"label":"ZIP for Claude","ext":"zip","href":"/assets/prompts/2d-horror-animation-claude-ai/claude-skill.zip","filename":"How to Make FREE VIRAL 2D Horror Animation with Claude AI (FREE Skill).zip"},{"label":"SKILL.md","ext":"md","href":"/assets/prompts/2d-horror-animation-claude-ai/claude-skill-SKILL.md","filename":"SKILL.md"}]}]
+extraFiles: [{"title":"Claude Skill: horror cartoon","kind":"skill","sourceId":"1f8oT_v5U01qfBNbHjJnK_yDKWtbHSozb","about":"Make a 2D drawn horror cartoon from one sentence. Claude writes a scary story with a twist as story.json and builds one HTML file with drawn characters, big round eyes, thick outlines, rain, fog, flickering lights, jump scares, captions and creepy sounds. The user adds a voice and exports the MP4 in Chrome.","contents":["SKILL.md","assets/engine.html","examples/room_nine.json","scripts/build.py"],"downloads":[{"label":"Download skill","ext":"zip","href":"/assets/prompts/2d-horror-animation-claude-ai/claude-skill.zip","filename":"How to Make FREE VIRAL 2D Horror Animation with Claude AI (FREE Skill).zip"}]}]
 tools:
   - name: "Claude"
     url: https://claude.ai

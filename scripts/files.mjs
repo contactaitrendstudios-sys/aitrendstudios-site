@@ -143,6 +143,26 @@ function asSkillMd(text, fallbackName, title) {
 }
 // A Claude skill upload: <skill-name>/SKILL.md inside a zip (fixed date, so the bytes only change with the text)
 const skillZip = (md, folder) => Buffer.from(zipSync({ [`${folder}/SKILL.md`]: [strToU8(md), { mtime: new Date("2026-01-01T00:00:00Z") }] }, { level: 9 }));
+// The skill's own one-line description (SKILL.md front matter), shown as "What it does"
+const skillAbout = (md = "") => {
+  const m = md.match(/^---\s*\n[\s\S]*?\ndescription:\s*(["']?)([\s\S]*?)\1\s*\n(?:[a-z_-]+:|---)/i);
+  if (!m) return "";
+  // Whole sentences only, about two lines' worth
+  // a sentence ends at . ! ? followed by a space and a capital letter ("story.json" is not an end)
+  const sentences = m[2].replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+(?=[A-Z])/);
+  let out = "";
+  for (const x of sentences) { if (out && (out + " " + x).length > 320) break; out += (out ? " " : "") + x; }
+  return out.trim();
+};
+// Files in a skill zip, without the top folder name, for "What's inside" (max 12 shown + "and N more")
+function zipContents(bytes) {
+  try {
+    const names = Object.keys(unzipSync(new Uint8Array(bytes), { filter: () => true })).filter((n) => !n.endsWith("/") && !/(^|\/)(\.DS_Store|__MACOSX)/.test(n));
+    const top = names.length && names.every((n) => n.split("/")[0] === names[0].split("/")[0] && n.includes("/")) ? names[0].split("/")[0] + "/" : "";
+    const list = names.map((n) => n.slice(top.length)).sort((a, b) => (a === "SKILL.md" ? -1 : b === "SKILL.md" ? 1 : a.localeCompare(b)));
+    return list.length > 12 ? [...list.slice(0, 12), `… and ${list.length - 12} more`] : list;
+  } catch { return []; }
+}
 const skillTitle = (md, fallback) => { const n = skillName(md, ""); return n ? `Claude Skill: ${n.replace(/[-_]+/g, " ")}` : fallback; };
 
 // ---- Saving ----
@@ -201,7 +221,7 @@ export async function saveExtras(files, slug, dry) {
         keep.add(`${base}.zip`);
         downloads.push({ label: "ZIP for Claude", ext: "zip", href: `${url}/${base}.zip`, filename: `${folder}.zip` });
       }
-      for (const ext of Object.keys(DOC_FORMATS)) {
+      for (const ext of skill ? [] : Object.keys(DOC_FORMATS)) { // skills: only the ZIP, no Word/PDF copies
         const out = `${base}.${ext}`;
         if (changed || !fs.existsSync(path.join(dir, out))) writeIfChanged(path.join(dir, out), await exportDoc(f.id, ext), dry);
         keep.add(out);
@@ -209,7 +229,13 @@ export async function saveExtras(files, slug, dry) {
       }
       downloads.sort((a, b) => ORDER.indexOf(a.ext) - ORDER.indexOf(b.ext));
       const title = skill ? skillTitle(text, "The Claude Skill") : role === "prompt" ? "Master Prompt" : niceTitle(name);
-      extras.push({ title, kind: skill ? "skill" : "prompt", sourceId: f.id, text: `${url}/${textFile}`, downloads });
+      if (skill) {
+        // A skill is used as a whole folder: only the ready-to-upload ZIP is offered (no copy box, no loose SKILL.md / Word / PDF)
+        const folder = fileSlug(skillName(md, "skill"));
+        keep.delete(textFile);
+        extras.push({ title, kind: "skill", sourceId: f.id, about: skillAbout(md), contents: ["SKILL.md"],
+          downloads: [{ label: "Download skill", ext: "zip", href: `${url}/${base}.zip`, filename: `${folder}.zip` }] });
+      } else extras.push({ title, kind: "prompt", sourceId: f.id, text: `${url}/${textFile}`, downloads });
     } else {
       const { name: realName, bytes } = await getDriveFile(f.id);
       if (!firstTime(bytes)) continue;
@@ -244,7 +270,12 @@ export async function saveExtras(files, slug, dry) {
         downloads.push({ label: "SKILL.md", ext: "md", href: textHref, filename: "SKILL.md" });
       }
       const title = skill ? skillTitle(text, "The Claude Skill") : role === "prompt" ? "Master Prompt" : niceTitle(name);
-      extras.push({ title, kind: skill ? "skill" : isText || isDocx ? "prompt" : "file", sourceId: f.id, ...(textHref ? { text: textHref } : {}), downloads });
+      if (skill && isZip) {
+        // The uploaded zip as it is: no copy box and no loose SKILL.md (a skill only works as the whole folder)
+        if (insideMd) keep.delete(`${base}-SKILL.md`);
+        extras.push({ title, kind: "skill", sourceId: f.id, about: skillAbout(text), contents: zipContents(bytes),
+          downloads: [{ label: "Download skill", ext, href: `${url}/${out}`, filename: name }] });
+      } else extras.push({ title, kind: skill ? "skill" : isText || isDocx ? "prompt" : "file", sourceId: f.id, ...(textHref ? { text: textHref } : {}), downloads });
     }
   }
   // Files that are no longer linked are removed from the website

@@ -388,3 +388,21 @@ p { margin: 0 0 1em; }
 .file-list small { margin-left: auto; color: var(--muted); font-size: 12px; }
 .file-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
 .file-dot-skill { background: #d97757; } .file-dot-file { background: var(--faint); }
+
+/* Claude skill card: download-only (a skill is a whole folder, so there is no copy box) */
+.skill-card { padding: 0; }
+.skill-top { display: flex; gap: 16px; align-items: flex-start; padding: 22px 22px 6px; }
+.skill-icon { width: 52px; height: 52px; flex: none; border-radius: 14px; display: grid; place-items: center; background: var(--accent); color: #0a2a66; box-shadow: 0 8px 22px -10px rgba(255,208,42,.7); }
+.skill-head h2 { font-family: var(--sans); font-weight: 700; font-size: 20px; margin: 2px 0 6px; }
+.skill-about { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.55; }
+.skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 16px 22px; }
+.skill-grid h3 { font: 700 12px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); margin: 0 0 8px; }
+.skill-inside, .skill-install { background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.skill-inside ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.skill-inside code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-2); }
+.skill-install ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; color: var(--text-2); }
+.skill-action { padding: 6px 22px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.skill-download { display: inline-flex; align-items: center; gap: 10px; }
+.skill-size { font-weight: 500; opacity: .7; font-size: 14px; }
+.skill-note { margin: 0; font-size: 13px; flex: 1; min-width: 220px; }
+@media (max-width: 640px) { .skill-grid { grid-template-columns: 1fr; } .skill-download { width: 100%; justify-content: center; } }

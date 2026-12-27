@@ -73,6 +73,45 @@ layout: layouts/base.njk
       {# Extra files: Claude skills, more prompts and other downloads (extraFiles, added by the YouTube sync) #}
       {% for f in extraFiles %}
       {% set fid = "file-" + loop.index %}
+      {% if f.kind == "skill" and not f.text %}
+      {# A Claude skill is a whole folder (SKILL.md + scripts, assets…): no copy box, only the complete ZIP #}
+      {% set dl = f.downloads[0] %}
+      <section class="prompt-box file-box file-skill skill-card" id="{{ fid }}" aria-labelledby="{{ fid }}-title">
+        <div class="skill-top">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z M3 7.5 12 12l9-4.5 M12 12v9"/></svg>
+          </div>
+          <div class="skill-head">
+            <span class="file-kind">Claude skill</span>
+            <h2 id="{{ fid }}-title">{{ f.title }}</h2>
+            {% if f.about %}<p class="skill-about">{{ f.about }}</p>{% endif %}
+          </div>
+        </div>
+        <div class="skill-grid">
+          {% if f.contents and f.contents.length %}
+          <div class="skill-inside">
+            <h3>What's inside</h3>
+            <ul>{% for c in f.contents %}<li><code>{{ c }}</code></li>{% endfor %}</ul>
+          </div>
+          {% endif %}
+          <div class="skill-install">
+            <h3>How to install</h3>
+            <ol>
+              <li>Download the skill (keep it as a <b>.zip</b>, don't unzip it).</li>
+              <li>In Claude, open <b>Settings → Capabilities → Skills</b>.</li>
+              <li>Click <b>Upload skill</b>, choose the zip, and switch it on.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="skill-action">
+          <a class="btn btn-primary btn-lg skill-download" href="{{ dl.href }}" download="{{ dl.filename or (f.title | slug) + '.zip' }}">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+            Download skill <span class="skill-size">.zip · {{ dl.href | fileSize }}</span>
+          </a>
+          <p class="muted skill-note">Use the whole zip: the skill needs every file in it, so copying only the text won't work.</p>
+        </div>
+      </section>
+      {% else %}
       {% set ftext = f.text | fileText if f.text else "" %}
       <section class="prompt-box file-box file-{{ f.kind }}" id="{{ fid }}" aria-labelledby="{{ fid }}-title">
         <div class="prompt-head">
@@ -106,6 +145,7 @@ layout: layouts/base.njk
           </div>
         </div>
       </section>
+      {% endif %}
       {% endfor %}
 
       <div class="prose">

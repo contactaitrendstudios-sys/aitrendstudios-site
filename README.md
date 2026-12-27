@@ -39,8 +39,8 @@ Every file is picked up and added to the post:
 | File in the folder | Shown on the tutorial page as |
 |---|---|
 | `<video title>-masterprompt` or `<video title>-mp` (Google Doc) | the big **Master Prompt** box: copy + Word / PDF / Text |
-| `<video title>-skill` (Google Doc) | a **Claude Skill** box: copy + **ZIP for Claude** (`<skill-name>/SKILL.md`, ready to upload in Claude → Settings → Capabilities → Skills) + SKILL.md / Word / PDF |
-| `<video title>-skill.zip` (uploaded zip or `.skill`) | a **Claude Skill** box: the zip downloads exactly as uploaded, and the SKILL.md inside is shown with a copy button |
+| `<video title>-skill` (Google Doc) | a **Claude Skill** card with one **Download skill (.zip)** button (`<skill-name>/SKILL.md`, ready to upload in Claude → Settings → Capabilities → Skills) |
+| `<video title>-skill.zip` (uploaded zip or `.skill`) | a **Claude Skill** card: what it does (from SKILL.md), the files inside, install steps and one **Download skill (.zip)** button. No copy box: a skill only works as the whole folder |
 | `<video title>` (no suffix, Google Doc or uploaded `.docx`) | the Master Prompt box (Word download; Google Docs also get PDF) |
 | `<video title>.zip` / `.skill` (no suffix) | a Claude Skill box (a zip is always a skill) |
 
