@@ -21,6 +21,7 @@ tools:
   - name: "Google Chrome"
   - name: "Voice recorder"
   - name: "voice tool"
+descriptionLinked: true
 prompt: |-
   2D Horror Cartoon: Master Prompt
   Copy everything below this line into Claude. Use it together with the free skill file "horror-cartoon".
