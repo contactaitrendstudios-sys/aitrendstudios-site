@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 export default function (eleventyConfig) {
   // Static files copied as-is
@@ -42,6 +43,12 @@ export default function (eleventyConfig) {
   // "/assets/prompts/x/skill.md" → the file's text (for copy boxes of extra files)
   eleventyConfig.addFilter("fileText", (url) => {
     try { return fs.readFileSync(path.join("src", url), "utf8").trim(); } catch { return ""; }
+  });
+  // "/assets/css/style.css" → "/assets/css/style.css?v=1a2b3c4d" (changes when the file changes, so browsers
+  // never keep using an old cached copy after an update)
+  eleventyConfig.addFilter("bust", (url) => {
+    try { return url + "?v=" + crypto.createHash("md5").update(fs.readFileSync(path.join("src", url))).digest("hex").slice(0, 8); }
+    catch { return url; }
   });
   eleventyConfig.addFilter("thumb", (data) =>
     data.thumbnail ? data.thumbnail : `https://i.ytimg.com/vi/${data.youtubeId}/hqdefault.jpg`
