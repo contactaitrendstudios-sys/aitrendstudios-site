@@ -1,0 +1,199 @@
+0:00 Look at this cartoon.
+0:01 Three children under one blanket.
+0:03 And four pairs of feet.
+0:05 It has four point nine million
+views, in only eleven days.
+0:08 And this channel has about
+seven thousand subscribers.
+0:12 This one has one point three million.
+0:14 Simple drawings, big round
+eyes, and one scary idea.
+0:19 So I made my own. Listen.
+0:27 Claude wrote this story, and
+Claude drew every picture in it.
+0:31 We don't use any image tool or video tool.
+0:33 Today I show you every step,
+0:35 and you get my master prompt
+and my skill file, for free.
+0:39 Step one. In the description
+you find two links.
+0:43 The first one is the master prompt.
+0:45 The second one is a small file, a skill.
+0:47 It teaches Claude how to draw
+these people, so we add it first.
+0:51 You only do this once.
+0:53 In Claude, open Plugins.
+0:55 Press Add, and then Upload plugin.
+0:58 Choose the file, and press Upload.
+1:00 And there it is. Horror cartoon is added.
+1:03 Step two. Now open the master prompt.
+1:06 It tells Claude how a scary story works.
+1:09 A hook, one small clue,
+a chase, a false rescue,
+1:12 and a twist in the very last line.
+1:15 Select everything, and copy it.
+1:17 Start a new chat, paste
+it, and press enter.
+1:20 Claude asks only one question.
+1:22 Where should the story happen,
+and who should be the hero?
+1:26 So I write, a school
+gate on a rainy night.
+1:29 The hero is Lina, a young teacher.
+1:31 Two mothers who look exactly the
+same come for one little girl.
+1:34 You can write anything here.
+1:36 A hospital, a night train,
+your grandmother's house.
+1:39 You only need one place, one
+person, and one thing that is wrong.
+1:43 That is enough. Claude finds the rest.
+1:46 Step three. Now we get ten ideas.
+1:49 A rule you must never break.
+1:51 A wrong number. Two
+people with the same face.
+1:54 A phone call. And a safe
+place that is not safe at all.
+1:58 I like number seven. Lina holds the
+girl's hand, and the phone rings.
+2:02 It is the girl's mother.
+2:04 I'm at home, she says, and
+my daughter is here with me.
+2:07 So I type seven. How do you choose?
+2:09 Take the idea that puts
+one question in your head.
+2:12 Who is this girl?
+2:13 If you want to know the answer,
+your viewers want to know it too.
+2:17 Step four. Claude writes the whole
+story, in thirty short lines.
+2:22 Please read them slowly.
+2:23 This is the best moment to change
+something, because nothing is drawn yet.
+2:27 In my first version, Lina
+told the story herself.
+2:30 But I wanted a storyteller.
+2:32 So I wrote, tell the story
+about Lina, not as Lina.
+2:36 Keep everything else the same.
+2:38 And now it starts like this.
+2:39 Two mothers stood at the school gate.
+2:42 They had the same face.
+2:43 That is much stronger.
+2:45 And did you see the clue?
+2:46 Lina is soaked, but little
+Mia is completely dry.
+2:49 In the middle of heavy rain.
+2:52 You see it, and you forget it.
+2:53 Remember this, because
+at the end it comes back.
+2:57 Step five. I type two words.
+2:59 Draw it. Now Claude opens the
+skill and plans every scene.
+3:03 Who is in the picture, where they stand,
+what the camera does, and what we hear.
+3:07 This took less than four minutes.
+3:10 And there is the whole cartoon,
+right next to our chat.
+3:13 Press play.
+3:14 The rain is falling, the eyes are
+moving, and the lights go out.
+3:17 But it has no voice yet, and
+a scary story needs a voice.
+3:21 Step six. I write, give me the voice text.
+3:24 Claude puts every line into
+one box, and I copy it.
+3:28 Now you can use any voice tool you like.
+3:31 Or read it yourself, and
+record it with your phone.
+3:34 Read slowly, and a little
+quieter than normal.
+3:37 That already sounds scary.
+3:39 Then go back to the cartoon,
+and press Add voice.
+3:42 Choose your voice file.
+3:43 Voice ready, seventy four seconds.
+3:46 And now comes the part I like most.
+3:48 The cartoon looks for
+the pauses in your voice,
+3:50 and starts every picture
+together with its line.
+3:53 You don't have to cut anything.
+3:55 Step seven.
+3:57 Press play one more time, and
+check it from start to finish.
+4:00 Then press Export video,
+and wait until it is ready.
+4:03 This happens in your own browser.
+4:06 After that, press Download.
+4:07 Your video is in full HD, with the voice,
+the rain, and all the scary sounds.
+4:13 So, here is the whole story.
+4:16 Turn off the light, and
+watch it until the last line.
+5:34 Did you remember it? Mia was
+completely dry, the whole time.
+5:38 Now look at the viral cartoon
+and our cartoon side by side.
+5:42 Both have big round eyes, thick
+black lines, and dark colours.
+5:46 Both show you something strange
+in the first few seconds.
+5:49 And both change the picture again and
+again, so your eyes never get tired.
+5:53 I think this is why people keep watching.
+5:55 And all of this is already
+written in the skill,
+5:58 so you don't have to think about it.
+6:00 And this works with any scary idea.
+6:02 Here is a second story.
+6:04 It is the example inside the skill file.
+6:06 A young nurse, a hospital with only
+eight rooms, and a bell from room nine.
+6:11 And when the skill is added, you
+can even start with one sentence.
+6:15 Make a horror cartoon about a night nurse.
+6:18 Then Claude writes a new story for you.
+6:20 Watch how this one starts.
+6:49 Now, what can go wrong?
+6:51 If somebody is hidden or cut off,
+tell Claude the number of the scene,
+6:55 and ask to move only that person.
+6:58 If the voice and the picture don't match,
+7:00 make the pauses between the lines a
+little longer, and add the voice again.
+7:04 And one mistake I made myself.
+7:06 I pressed Export before I added
+the voice, and my video was silent.
+7:10 So wait until you see, voice ready.
+7:13 And if a scene feels
+boring, ask for a big face.
+7:16 But always change only that one
+scene, never the whole story.
+7:21 And here are three tips
+for a better story.
+7:23 Keep every line short, ten words or less.
+7:26 Use only three or four jump scares,
+7:29 because if everything is
+loud, nothing is scary.
+7:31 And the last line must
+be the scariest one.
+7:34 Then stop. Don't explain it.
+7:36 And there is one more
+part in the master prompt.
+7:39 At the end, Claude writes
+three titles for your story,
+7:42 and it tells you which scene
+makes the best thumbnail.
+7:45 So you can really upload it.
+7:47 So this is what you can make
+with Claude, and one good idea.
+7:50 The master prompt and the skill
+are both free, in the description.
+7:54 If this video helped you, give
+it a like, and please subscribe.
+7:57 And tell me in the comments,
+which place scares you the most?
+8:01 Thank you for watching.
+8:02 And if two mothers come to
+the gate, don't open it.
