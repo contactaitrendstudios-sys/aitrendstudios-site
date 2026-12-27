@@ -70,6 +70,9 @@ After a new page is live, the pipeline swaps the **master prompt link** in the v
 link: the first line that mentions "master prompt" and has a Google Docs/Drive link keeps its words, only the
 link changes (e.g. `Free anime fight master prompt: https://aitrendstudios.com/blog/<post>/`). If there is no
 such line, `📃 Free master prompt + step-by-step guide: <link>` is added as the first line instead.
+If the description also has a separate skill-file line with a Drive link, that line is removed and the master
+prompt line becomes `… master prompt + skill file: <page link>` (one link; the page has both).
+`node --env-file=.env scripts/youtube-description.mjs --post=<post>` rechecks one already-linked video.
 The rest of the description, title, tags and category stay as they are. Each video is edited once
 (`descriptionLinked: true` in the post); if the link is already in the description, nothing is changed.
 - Code: `scripts/youtube-description.mjs` (`--dry-run` to preview).
