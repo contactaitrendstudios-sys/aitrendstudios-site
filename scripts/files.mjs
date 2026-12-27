@@ -8,6 +8,7 @@
 // extra file on the post ("extraFiles" in the front matter), with its own copy box when it is text
 // and its own download buttons. Nothing needs a login: files must be shared "Anyone with the link".
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { zipSync, unzipSync, strToU8, strFromU8 } from "fflate";
 import { ROOT, site } from "./lib.mjs";
@@ -175,11 +176,16 @@ export const mainFilesExist = (slug) => Object.keys(DOC_FORMATS).every((ext) => 
 export async function saveExtras(files, slug, dry) {
   const dir = path.join(FILES, slug), url = `/assets/prompts/${slug}`;
   const extras = [], keep = new Set(), used = new Set();
+  // The same file can be found twice under different Drive IDs (e.g. the zip in the folder and a copy of it
+  // linked in the description): files with identical contents are added only once (the first one wins)
+  const seenContent = new Set();
+  const firstTime = (data) => { const h = crypto.createHash("sha1").update(data).digest("hex"); if (seenContent.has(h)) return false; seenContent.add(h); return true; };
   const unique = (base) => { let b = base, n = 2; while (used.has(b)) b = `${base}-${n++}`; used.add(b); return b; };
   const ORDER = ["zip", "skill", "md", "docx", "pdf", "txt"];
   for (const f of files) {
     if (f.type === "doc") {
       const text = f.text ?? (await getDocText(f.id));
+      if (!firstTime(text.replace(/\s+/g, " ").trim())) continue;
       const name = f.name || (await getDocName(f.id)) || "Prompt";
       const role = splitRole(name).role;
       const skill = role === "skill" || (role !== "prompt" && looksLikeSkill(name, text));
@@ -206,6 +212,7 @@ export async function saveExtras(files, slug, dry) {
       extras.push({ title, kind: skill ? "skill" : "prompt", sourceId: f.id, text: `${url}/${textFile}`, downloads });
     } else {
       const { name: realName, bytes } = await getDriveFile(f.id);
+      if (!firstTime(bytes)) continue;
       const name = realName || f.name || "download";
       const role = splitRole(name).role;
       const extMatch = name.match(/\.([a-z0-9]{1,8})$/i);
