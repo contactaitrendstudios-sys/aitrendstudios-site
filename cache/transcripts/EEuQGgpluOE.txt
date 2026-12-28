@@ -1,0 +1,230 @@
+0:03 This baby dragon film has
+eight point six million views,
+0:06 and it is made with AI.
+0:07 And it is not just one lucky video.
+0:10 Look at this channel.
+0:11 Seven point six million.
+0:12 Seven point two million.
+0:14 Five million. It is always the
+same idea: one small dragon,
+0:18 and one very big danger.
+0:21 So I made my own.
+0:23 This is Koro. He can only breathe ice.
+0:25 And this is what he has to stop.
+0:28 In this video I will show you every step.
+0:30 The story in Claude, the pictures
+and clips in Google Flow,
+0:34 and the edit in CapCut.
+0:36 My master prompt is free, and
+the link is in the description.
+0:39 Step one. Open the first
+link in the description.
+0:43 This is my master prompt.
+0:45 You can also find it on our
+website, AI Trend Studios dot com,
+0:48 with all our other free prompts.
+0:50 It tells Claude how to build the story,
+how to keep the dragon the same in
+0:54 every scene, and how to write
+every picture and video prompt.
+0:58 Select all of it, and copy.
+1:00 Step two. Open Claude,
+start a new chat, paste it,
+1:04 and send. Claude does
+not start writing yet.
+1:07 First it asks one question.
+1:09 What is different about your baby
+dragon, and what danger is coming?
+1:13 Do not skip this.
+1:15 If you only write a cute dragon, you
+will get the same film as everybody
+1:19 else. So I type: only ice
+comes out of his mouth,
+1:23 so the village throws him out.
+1:24 Then the volcano wakes up.
+1:26 Ice against fire.
+1:28 Now we have a real problem.
+1:30 Step three. We get five stories.
+1:32 In the first one, the dragon
+freezes a bridge over the lava,
+1:35 and everybody crosses.
+1:37 In the second one, he stops
+a burning wave in the air,
+1:40 and it glows like a giant lantern.
+1:43 Those are good.
+1:44 But look at number five, The Empty Throne.
+1:47 The village has a giant stone dragon.
+1:49 They call it their guardian.
+1:51 They laugh at little Koro next to it,
+and then the lava swallows the statue.
+1:56 I choose five, but I want
+to change two things.
+1:58 I want a young woman
+called Mira to hide him,
+2:01 and at the end, I want his mother
+to hear his cry and fly in.
+2:05 So I type the number and my
+change in the same message.
+2:09 You can do this with any story.
+2:11 Step four. Claude updates the story,
+and gives us the whole film in one
+2:15 table. Ten scenes.
+2:17 What we see, the light, the sounds,
+and one line for the narrator.
+2:22 Look at scene one.
+2:23 The statue is already falling.
+2:25 There is no slow morning in the village,
+because that is where people leave.
+2:29 And look at scene ten.
+2:30 The mother has the same
+shape as the statue.
+2:33 So the last line is: and
+the real guardian answered.
+2:36 That is the moment people will remember.
+2:39 Read this table slowly.
+2:41 Changing a sentence here is free.
+2:43 Changing a video clip later costs credits.
+2:46 Step five. Type next.
+2:49 Now we get the picture prompts.
+2:50 First come the reference prompts,
+for Koro, for the people,
+2:54 and for the village.
+2:55 Then one prompt for each scene.
+2:57 And here is the trick.
+2:59 The same description of Koro is copied
+into every prompt where we see him.
+3:03 White scales, amber eyes, two tiny
+horns, and a blue crescent on his chest.
+3:07 That is why he looks the
+same in the whole film.
+3:11 Step six. Open Google Flow
+and make a new project.
+3:15 Click here, choose image,
+sixteen by nine, and one picture.
+3:20 Look at the bottom.
+3:20 Zero credits. So we can
+try as often as we need,
+3:24 until Flow tells us to stop for the day.
+3:27 Paste the dragon prompt,
+and press the arrow.
+3:29 And there he is, from the
+front, the side, and the back.
+3:33 Now the same for the
+people, and for the village.
+3:36 These three pictures are our cast.
+3:38 Now a real scene.
+3:40 Press the plus button, and add the dragon.
+3:42 Then the people.
+3:43 Then the village.
+3:44 All three are here now.
+3:46 Paste the prompt for scene
+two, and press the arrow.
+3:50 Look at this. Tiny Koro
+between the huge stone feet,
+3:53 and the villagers laughing behind him.
+3:56 Do this for all ten scenes.
+3:57 And check every picture before you go on.
+4:00 Two wings, four legs, and
+the crescent on his chest.
+4:04 Not every picture was good the first time.
+4:07 This was my first scene seven.
+4:09 The lava is flat, and Koro looks lost.
+4:12 There is no danger here.
+4:13 So I kept Koro and the village,
+and I asked for one thing:
+4:16 a giant wave of lava, bending over him.
+4:19 Same scene, but now
+you are afraid for him.
+4:22 If a scene feels weak,
+make the danger bigger.
+4:26 Step seven. Back in Claude, type next,
+and we get one video prompt for each
+4:30 picture. One slow action, one
+camera move, and the sounds.
+4:35 In Flow, move your mouse over
+the picture, and press Animate.
+4:38 The picture is now the first frame.
+4:40 Paste the video prompt.
+4:42 Then open the settings.
+4:43 Video, sixteen by nine,
+one clip, ten credits.
+4:46 And press the arrow.
+4:51 My account had fifty credits,
+so that is five clips.
+4:55 I made the most important scenes first,
+and the others with a second Google
+4:58 account. You can also wait
+until your credits are back.
+5:02 Watch every clip before you use it.
+5:05 Look at clip two.
+5:06 After five seconds, Koro's
+horns start to grow.
+5:09 But I do not throw it away.
+5:11 I keep the good seconds,
+and I cut the rest.
+5:14 Step eight. Type next again,
+and Claude writes the edit plan.
+5:18 It tells you how many seconds
+to keep from every clip,
+5:21 and where the narrator speaks.
+5:23 Open CapCut, and put the clips in order.
+5:26 Cut the slow start and
+the end of each clip.
+5:29 Then add the narrator's
+voice, and some quiet music.
+5:31 And here is the best tip from the plan.
+5:34 When Koro cries for help,
+take the music away.
+5:37 Leave only his small voice.
+5:40 Then, the first beat
+of the mother's wings.
+5:42 That silence makes the ending feel huge.
+5:46 And here is the finished film.
+5:48 The guardian of the village was falling.
+5:53 Three days earlier, they laughed
+at Koro. He could only breathe ice.
+5:58 So they threw him out into the cold.
+6:03 Only Mira opened her arms.
+6:07 She hid him, fed him, and kept him safe.
+6:12 Then the volcano woke up.
+6:16 Everyone ran away. Koro walked forward.
+6:22 The ice they hated stopped the fire.
+6:27 With his last strength,
+he called for home.
+6:34 And the real guardian answered.
+6:41 Step nine. The title and the thumbnail.
+6:44 Look at the big dragon videos again.
+6:46 They killed the dragon mother, and
+her baby learned to breathe fire.
+6:50 She hid a baby dragon from the giants.
+6:53 These titles do not talk about AI.
+6:55 They tell the story, and
+they leave one question open.
+6:58 So for my film I would write: they
+laughed at the dragon who breathed ice,
+7:03 then the volcano woke up.
+7:05 And look at the pictures.
+7:06 A small dragon, and
+something huge, very close.
+7:10 So my picture is ice against fire.
+7:13 And you can use the same
+prompt again and again.
+7:16 Just change two things:
+your dragon, and the danger.
+7:19 Maybe your dragon can only breathe
+light, and the whole valley goes dark.
+7:23 Or he cannot fly, and a flood is coming.
+7:26 Claude writes a new story,
+and you follow the same steps.
+7:30 So that is the whole way.
+7:31 One question, one story,
+ten pictures, ten clips,
+7:35 and one edit. The master prompt is free.
+7:38 The link is in the description,
+and it is also on our website,
+7:41 AI Trend Studios dot com.
+7:43 If this helped you, please
+like the video and subscribe.
+7:46 And tell me in the comments: what
+comes out of your dragon's mouth?
+7:50 Thank you for watching, and take care.
