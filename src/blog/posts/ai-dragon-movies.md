@@ -12,6 +12,7 @@ articleHash: 2fd2ae9d642c
 promptDocx: /assets/prompts/ai-dragon-movies.docx
 promptPdf: /assets/prompts/ai-dragon-movies.pdf
 extraFiles: [{"title":"Master Prompt","kind":"prompt","sourceId":"1bqmUDeO-ETgQ1X8LTEefCOCqdiM7iRTHgoRijTCPG5E","text":"/assets/prompts/ai-dragon-movies/baby-dragon-fantasy-film.txt","downloads":[{"label":"Word","ext":"docx","href":"/assets/prompts/ai-dragon-movies/baby-dragon-fantasy-film.docx"},{"label":"PDF","ext":"pdf","href":"/assets/prompts/ai-dragon-movies/baby-dragon-fantasy-film.pdf"},{"label":"Text","ext":"txt","href":"/assets/prompts/ai-dragon-movies/baby-dragon-fantasy-film.txt","filename":"baby-dragon-fantasy-film.txt"}]}]
+descriptionLinked: true
 prompt: |-
   Baby Dragon Fantasy Film: Master Prompt
   👇  Copy everything below this line into Claude.
