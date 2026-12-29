@@ -1,0 +1,280 @@
+0:00 This bus will hit you in one
+second! So you press pause.
+0:03 Everything stops.
+0:04 The driver. The birds.
+Even the coffee, in the air.
+0:08 You are safe! Now try
+to breathe. You can't.
+0:12 This cartoon started as one sentence.
+0:14 What if you could pause time?
+0:16 Claude wrote the story,
+and Claude drew every picture.
+0:19 I cannot draw at all!
+0:21 And people love these questions.
+0:23 What if you trained in
+the Bermuda Triangle?
+0:26 More than eleven million
+views, in less than a week.
+0:29 What if you could talk to animals?
+0:31 More than eight million,
+also in less than a week.
+0:34 So today, you make your own,
+with free AI tools.
+0:37 No drawing, and no video credits.
+0:39 You need one question,
+one free file, and your voice.
+0:43 And stay with him, because
+he has one breath left.
+0:46 At the end, you will see if he gets out.
+0:48 Step one.
+0:49 Give Claude the skill.
+0:51 A skill is a small folder
+that teaches Claude one job.
+0:55 This one teaches it to draw cartoons:
+0:57 the people, the places,
+the camera, and all the sounds.
+1:00 It is free on our website,
+aitrendstudios.com,
+1:03 and the link is in the description.
+1:06 Download it, and do not unzip it.
+1:08 Now open Claude, and click Plugins.
+1:11 Click Add, then Upload plugin.
+1:13 Drop the zip file here, and press Upload.
+1:16 One more thing:
+1:17 in Settings, under Capabilities,
+create and edit files must be on.
+1:22 You do this only once.
+1:24 Now, back to our problem.
+1:26 Step two. Write one sentence.
+1:28 Open a new chat, and write:
+1:30 use the What If cartoon skill.
+1:32 What if you could pause time?
+That is the whole prompt.
+1:36 Claude writes the story,
+and then it builds the cartoon.
+1:39 And this is my first answer.
+I changed nothing.
+1:43 A new hero, a new danger,
+and it is already funny.
+1:47 The bus story started the same way.
+1:50 Then I asked for a few small changes,
+until I liked every scene.
+1:54 But look at how these stories work,
+because this is why people stay.
+1:58 One:
+1:59 danger, in the first second.
+Two: the fun part.
+2:03 You have the power,
+and it feels great. Three:
+2:06 the catch. The air has stopped too.
+Four: it gets worse.
+2:09 And then, worse again. Five: the escape.
+2:14 Danger fun catch worse escape.
+2:16 The skill already knows these rules.
+2:19 You only bring the question.
+2:21 He has three seconds of air.
+2:24 Step three.
+2:25 Voice, and export.
+2:27 Claude gives you two things:
+2:28 the lines for the voice,
+and the cartoon file.
+2:31 Read the lines into your phone,
+and wait one second after every line.
+2:35 That pause is important.
+2:36 The file listens for it, and changes
+the picture at the right moment.
+2:40 Download the file, and open it in Chrome.
+2:43 Press add voice.
+2:44 Press play, and check it once.
+2:46 Then press export video, and keep this
+tab open until the download starts.
+2:51 That is your finished cartoon.
+2:53 And now, the ending.
+2:55 The air has stopped too.
+And the light is going out.
+2:57 You have one breath left...
+2:59 and you just dropped
+the button. You crawl.
+3:02 You feel a shoe. You feel
+a very cold coffee. Three.
+3:06 Two. One... The button!
+So you jump, and you press it.
+3:10 The bus flies past you!
+You did it! You are alive!
+3:14 And then the coffee lands.
+3:15 So, would you still press pause?
+3:18 He is alive!
+3:19 And now we make it yours, because you
+can change everything with one line.
+3:24 Write: make the hero a girl,
+with a purple jacket and a ponytail.
+3:29 New hero, same story.
+3:31 Write: move it to the beach,
+at night. New place.
+3:36 Write: go closer when he is scared.
+3:38 Look at the difference. This is far away.
+3:41 And this, you can feel.
+3:44 Write:
+3:44 draw a small red dragon,
+in the same style.
+3:47 Claude draws him for you,
+and you can ask for him in any scene.
+3:51 Does it work with every
+question? Let us test it.
+3:54 New chat, one sentence.
+3:56 What if gravity switched
+off for ten seconds?
+3:59 It works!
+4:00 A new hero, and a new story.
+4:02 Claude writes a different one every time,
+4:04 so here is the one I
+finished with my voice.
+4:07 A flying car is coming straight at you!
+4:09 Gravity is off for ten seconds.
+4:11 You jump right over the car! Wow.
+4:13 You feel like a superhero!
+4:15 Inside, a cat walks on
+the ceiling. But wait.
+4:18 You are not coming down.
+Nothing pulls you back.
+4:21 Now you are higher than
+the houses. Five seconds.
+4:24 Then gravity comes back!
+And you will fall. All the way.
+4:28 You try to swim. It hardly helps. A tree!
+4:31 You reach for a branch.
+Missed it! Three seconds.
+4:35 No rope. No wings. But you
+still have your heavy bag.
+4:39 Throw it up, and it pushes
+you down! One second.
+4:42 Grab it! Gravity is back.
+4:44 Crash!
+4:44 You climb down. You are safe!
+4:47 Then your bag comes back.
+What would you hold on to?
+4:51 Can it tell a longer story?
+I tested that too.
+4:54 Same skill, but now forty scenes.
+4:56 What if the sun disappeared?
+Watch what happens.
+5:00 The sun just vanished,
+and nobody knows it yet!
+5:03 Its last light needs eight
+minutes to reach you.
+5:06 So you eat your ice cold pizza
+and smile. Three minutes.
+5:10 Two. One. Click!
+5:13 Somebody switched off the day!
+Even the moon is gone.
+5:16 It was only a mirror. But wow.
+Look at all those stars!
+5:20 You dance in the street, at lunchtime!
+5:22 Then you see your own breath.
+5:25 The sun was also your heater. Day one.
+5:28 You need a jacket.
+Day seven. You need five.
+5:31 Your coffee is now a rock.
+And every plant is dying.
+5:35 No light, no plants. No plants, no food.
+5:39 There is one pizza left
+in the shop. Too late.
+5:42 Now the sea is freezing too.
+One month. No power.
+5:46 No heat. You have one candle.
+Now you have none. Wait.
+5:50 Something warm touches your foot.
+5:52 Steam! It comes out of the ground!
+5:54 The Earth is still hot inside. So you dig.
+5:57 You dig all night.
+It is always night. Your hands hurt.
+6:02 The shovel breaks.
+And then... splash! Hot water!
+6:05 You jump right in! The steam makes power.
+6:08 The power makes light.
+And the light grows tomatoes!
+6:12 Tomatoes! That means... Pizza! You did it.
+6:15 You can live without a sun!
+6:17 Then something shines through the window.
+6:19 The sun is back! And your
+phone rings. It is your boss.
+6:23 You are thirty days late.
+So, what would you miss first?
+6:27 That is about ninety
+seconds, from one file.
+6:30 But my first version was not perfect.
+6:32 The voice said the moon is gone,
+and the moon was still in the sky.
+6:36 So I told Claude, and it fixed only that.
+6:39 My tip for long stories:
+6:40 bring a new problem every ten seconds,
+and change the place often.
+6:45 There is also a second free way.
+6:47 If you do not want to upload
+a file, use my master prompt.
+6:50 The link in the description
+opens our website.
+6:53 You will find the full
+What If master prompt there
+6:55 for free, and all my
+other master prompts too.
+6:58 Copy the prompt and open
+a new chat in Claude.
+7:01 Press Control V, and press Enter.
+7:04 It asks for your question,
+and then it gives you three stories.
+7:07 You choose one, and it writes the scenes,
+and a prompt for every picture.
+7:11 You make the pictures
+yourself, in Google Flow.
+7:14 So the prompt is more work.
+7:16 The skill draws everything for you,
+and that is what I use today.
+7:20 Now, three mistakes
+that kill these videos.
+7:23 Mistake one: a slow start.
+7:25 What if you could pause
+time, is a nice question.
+7:27 But nobody is in danger.
+This bus will hit you.
+7:31 Now you are in it.
+7:34 Mistake two: long lines.
+7:36 The voice keeps talking,
+and the picture stands still.
+7:39 More than fourteen words?
+Cut it into two scenes.
+7:42 Mistake three: words on top of a face.
+7:45 Just write to Claude: move
+the text away from the face.
+7:49 It moves the text,
+and the story stays the same.
+7:52 And how do you find the next question?
+7:54 Take one rule of the world,
+and break it. No gravity.
+7:57 No sleep. No sound.
+Then ask: what would hurt me first?
+8:01 That is your first line.
+8:04 Now, three quick questions.
+8:05 One: can you do this on a phone?
+8:07 I made everything on
+a computer, in Chrome.
+8:10 I did not test it on a phone,
+so use a computer. Two:
+8:13 do you need your own voice? No.
+8:16 Text to speech works too. Three:
+8:18 can these videos earn money?
+8:20 YouTube decides that for every channel.
+8:22 AI is allowed, but the same
+video again and again is not.
+8:26 So bring your own question,
+your own hero, and your own ideas.
+8:30 So, would you press pause?
+8:32 Tell me in the comments.
+8:33 If this helped you, like
+the video, and subscribe.
+8:36 You get the skill file
+and the master prompt
+8:38 for free, on aitrendstudios.com.
+8:41 The link is in the description.
+8:43 Thank you for watching,
+and have fun with your own question!
