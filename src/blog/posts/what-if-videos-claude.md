@@ -21,6 +21,7 @@ tools:
   - name: "Google Flow"
     url: https://labs.google/flow
     note: "Video clips"
+descriptionLinked: true
 prompt: |-
   What If Cartoon Videos: Free Master Prompt
   👇  Copy everything on this page into Claude.
