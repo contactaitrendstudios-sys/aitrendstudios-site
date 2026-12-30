@@ -36,20 +36,32 @@ const SCHEMA = {
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Gemini sometimes never answers. After this long the article is written from the description instead,
+// and a later run upgrades it (see write-articles.mjs).
+export const GEMINI_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS) || 150_000;
+function withTimeout(promise, ms) {
+  let timer;
+  const limit = new Promise((_, reject) => { timer = setTimeout(() => reject(Object.assign(new Error(`no answer from Gemini after ${Math.round(ms / 1000)} s`), { timeout: true })), ms); });
+  return Promise.race([promise, limit]).finally(() => clearTimeout(timer));
+}
 
 async function askGemini({ title, description, prompt, transcript }) {
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, httpOptions: { timeout: Math.max(GEMINI_TIMEOUT_MS, 10_000) + 5_000 } });
   const contents =
     `VIDEO TITLE:\n${title}\n\nVIDEO DESCRIPTION:\n${description || "(none)"}\n\n` +
     (transcript ? `VIDEO TRANSCRIPT (auto-captions, main source):\n${transcript}\n\n` : "") +
     `MASTER PROMPT (for context only, do not paste it):\n${prompt || "(none)"}`;
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  // The main model first; when it is overloaded (503) or too slow, the backup models (site.json →
+  // articleWriter.fallbackModels) are tried in turn. 429 (per-minute limit) waits and retries the same model.
+  const models = [MODEL, ...(site.articleWriter?.fallbackModels || [])];
+  let lastErr;
+  for (const model of models) for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const res = await ai.models.generateContent({
-        model: MODEL,
+      const res = await withTimeout(ai.models.generateContent({
+        model,
         contents,
         config: { systemInstruction: SYSTEM, responseMimeType: "application/json", responseJsonSchema: SCHEMA },
-      });
+      }), GEMINI_TIMEOUT_MS);
       const data = JSON.parse(res.text || "{}");
       const words = String(data.article || "").split(/\s+/).filter(Boolean).length;
       if (words < 300) throw new Error(`article too short (${words} words)`);
@@ -57,14 +69,16 @@ async function askGemini({ title, description, prompt, transcript }) {
       const usage = { input: u.promptTokenCount || 0, output: (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0), thinking: u.thoughtsTokenCount || 0 };
       // Markdown only treats "-" / "*" as bullets; models sometimes use "•"
       data.article = String(data.article).replace(/^[ \t]*[•●▪◦][ \t]+/gm, "- ");
-      return { article: data.article.trim(), metaDescription: String(data.metaDescription || "").trim(), seoTitle: String(data.seoTitle || "").trim(), words, usage, basis: transcript ? "transcript" : "description" };
+      return { article: data.article.trim(), metaDescription: String(data.metaDescription || "").trim(), seoTitle: String(data.seoTitle || "").trim(), words, usage, model, basis: transcript ? "transcript" : "description" };
     } catch (err) {
-      const status = err?.status;
-      // Free tier has per-minute limits: wait and retry on 429 / temporary errors
-      if (attempt < 3 && (status === 429 || status >= 500)) { await sleep(20000 * attempt); continue; }
-      throw err;
+      lastErr = err;
+      const status = err?.status ?? (String(err?.message).match(/"code":\s*(\d{3})/) || [])[1] * 1;
+      if (!err?.timeout && status === 429 && attempt < 3) { await sleep(20000 * attempt); continue; } // per-minute limit: same model again
+      console.log(`  (Gemini ${model}: ${err?.timeout ? "too slow" : status || err?.message}; ${model === models.at(-1) ? "no more models" : "trying the next model"})`);
+      break; // overloaded, too slow or another error: next model
     }
   }
+  throw lastErr;
 }
 
 // Cleans a YouTube description into readable Markdown (used when there is no key or Gemini fails)
@@ -119,7 +133,7 @@ export async function writeArticle({ title, description, prompt, transcript }) {
       const t = r.usage;
       return {
         body: r.article, metaDescription: r.metaDescription, seoTitle: r.seoTitle, source: r.basis === "description" ? "ai" : r.basis, usage: t,
-        note: `Gemini (${MODEL}) from the ${r.basis}, ${r.words} words, ${t.input.toLocaleString()} input + ${t.output.toLocaleString()} output tokens`,
+        note: `Gemini (${r.model}) from the ${r.basis}, ${r.words} words, ${t.input.toLocaleString()} input + ${t.output.toLocaleString()} output tokens`,
       };
     } catch (err) {
       return { body: formatDescription(description), source: "description", note: `Gemini failed (${err.message}), used formatted description` };

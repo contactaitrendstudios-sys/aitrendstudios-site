@@ -8,6 +8,11 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 export const POSTS = path.join(ROOT, "src/blog/posts");
 export const site = JSON.parse(fs.readFileSync(path.join(ROOT, "src/_data/site.json"), "utf8"));
 
+// No network call may hang a run: every fetch without its own signal gives up after 90 seconds
+// (Google Docs/Drive, YouTube, Supadata…). The Gemini call has its own, longer limit (article-writer.mjs).
+const rawFetch = globalThis.fetch;
+globalThis.fetch = (url, init = {}) => rawFetch(url, init.signal ? init : { ...init, signal: AbortSignal.timeout(90_000) });
+
 // Local secrets (GEMINI_API_KEY) live in .env, which is never committed. On GitHub they come from Secrets.
 try { process.loadEnvFile(path.join(ROOT, ".env")); } catch {}
 

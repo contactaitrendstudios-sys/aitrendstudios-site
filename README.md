@@ -99,6 +99,11 @@ Without keys (or if Gemini fails) the post uses your formatted YouTube descripti
 upgraded automatically on a later run. Articles you edit yourself are never replaced, and the
 "Lock this article" switch in the dashboard blocks rewrites completely. Model: `articleWriter` in site.json.
 
+**Time limits (so a run can never hang):** each Gemini model gets 150 s; if the main model is overloaded (503) or too
+slow, the backup models in `articleWriter.fallbackModels` are tried, and if none answers the article is written from
+the description and upgraded on a later run. Every other network call gives up after 90 s, and the whole GitHub job
+stops after 20 minutes (the next 15-minute run carries on).
+
 ## Settings
 `src/_data/site.json`: site name, domain, YouTube link, email, and `adsenseClient` (paste your `ca-pub-…` ID once AdSense approves you).
 

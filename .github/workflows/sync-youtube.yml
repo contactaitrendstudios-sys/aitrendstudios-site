@@ -18,6 +18,8 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    # Safety net: a run that still hangs is stopped after 20 minutes (the next run carries on)
+    timeout-minutes: 20
     env:
       # GitHub → Settings → Secrets and variables → Actions
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

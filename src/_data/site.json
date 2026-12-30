@@ -13,7 +13,11 @@
   "youtubeChannelId": "UC9U2_TnjuCEG9nqGE6oG9NA",
   "articleWriter": {
     "provider": "gemini",
-    "model": "gemini-3.8-flash"
+    "model": "gemini-3.8-flash",
+    "fallbackModels": [
+      "gemini-3.5-flash",
+      "gemini-flash-latest"
+    ]
   },
   "googleSiteVerification": "",
   "promptsFolderId": "1JCLu1JSBLfT7Ws0CYGj8LJrzP3IvqjHM",
