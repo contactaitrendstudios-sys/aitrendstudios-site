@@ -1,17 +1,25 @@
 ---
 title: "How to Make VIRAL Roblox Tsunami Videos with FREE AI Tools (Full Story)"
-description: "Learn how to make viral Roblox tsunami videos with AI for free, with Claude, Google Flow and one master prompt. No Roblox Studio, and nothing to animate by hand."
+description: "Make viral Roblox tsunami videos for free with Claude and Google Flow: one master prompt, consistent block characters and a hidden-object twist."
 date: 2026-12-30
 youtubeId: 0oubRuF2qbc
 youtubeTitle: "How to Make VIRAL Roblox Tsunami Videos with FREE AI Tools (Full Story)"
 category: Roblox Stories
 autoImported: true
 promptDocId: 1lgKDFEhZoFdpiNAM3bthGKdX3WD2e2p4f_54QXHdJ44
-articleSource: description
-articleHash: d297091ff145
+articleSource: transcript
+articleHash: c0f738b9a864
 promptDocx: /assets/prompts/roblox-tsunami-videos-ai-tools.docx
 promptPdf: /assets/prompts/roblox-tsunami-videos-ai-tools.pdf
 descriptionLinked: true
+tools:
+  - name: "Claude"
+    url: https://claude.ai
+    note: "Script & prompts"
+  - name: "Google Flow"
+    url: https://labs.google/flow
+    note: "Video clips"
+seoTitle: "Free AI Roblox Tsunami Videos with Claude and Google Flow"
 prompt: |-
   Viral Roblox Tsunami Story: Master Prompt
   👇  Copy everything below this line into Claude.
@@ -131,40 +139,79 @@ prompt: |-
   If a face or an arm changes, make the move smaller first. If water looks like smoke, write "heavy green sea water with white foam". If something floats in water and a rope or a cable appears, write "it floats freely, no rope, no cable, no hook". If the sound fails, use simpler sounds.
 ---
 
-Learn how to make viral Roblox tsunami videos with AI for free, with Claude, Google Flow and one master prompt. No Roblox Studio, and nothing to animate by hand.
+Roblox-style disaster stories are everywhere right now. One of the videos in this tutorial reached eight million views in only thirteen days, and another passed 3.4 million in two weeks. The good news: you don't need Roblox Studio or any animation skills to make one. With Claude, Google Flow and one free master prompt, you can build a full Roblox tsunami movie using only the free credits.
 
-## Free master prompt for this video
+The example in the video is a short film called *One Seat Left*. A giant wave is coming, there is one safe place, and inside there is only one empty seat, but two people are still outside. What makes it work is a single hidden detail that viewers see from the very first scene and never think about, until it saves a life at the end. That surprise is what makes the ending feel earned instead of lucky, and it is the heart of this whole method.
 
-All my free prompts: <https://aitrendstudios.com/blog/>
+## What you'll make
 
-Two viral Roblox videos first, with 8 million and 3.4 million views. Then my own full movie, One Seat Left, at 0:43. One normal thing on that beach saves a life. Can you find it? After the movie you see every step on the real screens, from the master prompt to the last cut.
+- A complete Roblox-style tsunami story with block characters, from the quiet beach to the final morning
+- A clear choice at the centre of the story: who gets the last seat
+- One hidden object that is visible early and becomes the twist at the end
+- Consistent characters and locations that look the same in every scene
+- Moving video clips of a giant wave, cut together with quiet moments and sound
 
-## What you'll learn
+## What you need
 
-- How to get a Roblox AI story with one hidden thing that everybody sees and nobody notices
-- How to make your own block characters in Google Flow, and keep them the same in every scene
-- How to make a wave look really big
-- How to turn one picture into a moving clip, and how to fix hands and cables
-- How to cut the clips, the quiet moments and the sound into one story
+- **Claude**: runs the master prompt, writes five story ideas, plans every scene and gives you the picture and video prompts
+- **Google Flow**: makes the pictures (free) and turns them into moving clips, then joins the clips into one film
 
-You need: Claude, Google Flow and a browser. The free plans are enough to start.
-Did you find it before the end? Tell me in the comments.
+A browser and the free plans of both tools are enough to start.
 
-Made with my own block characters. This is not an official Roblox video.
+## Step-by-step
 
-## Chapters
+### Step 1: Paste the master prompt into Claude
 
-- **0:00** Two viral Roblox videos: 8M and 3.4M views
-- **0:17** My story: one safe place, one empty seat
-- **0:29** Made with Claude and Google Flow
-- **0:43** One Seat Left: the full movie
-- **1:50** The hidden thing explained
-- **2:05** From one picture to a moving wave
-- **2:18** Step 1: The story with the free master prompt
-- **3:33** Step 2: The pictures in Google Flow
-- **4:22** Fix one mistake without a new picture
-- **4:52** How to make a tsunami look huge
-- **5:07** Step 3: Turn pictures into clips
-- **5:38** How to fix hands and cables
-- **6:58** Step 4: Cut your story together
-- **7:45** Make your own disaster story
+Copy the full master prompt from the box above, paste it into Claude and press enter. Claude asks you three short questions: what is coming, where can people hide, and who gives away the last place? In the video the answers are a giant tsunami, a dome on the beach, and Zara, the engineer who built the dome, who gives the last seat to an ice cream man.
+
+### Step 2: Choose your story by its hidden thing
+
+Claude writes five different stories. Under each one there is a line that names the hidden thing: something completely normal that you see early, that nobody talks about, and that later saves a life. In *One Seat Left* it was the ice cream ball, standing next to the dome the whole time. Read that line first, then type the number of the story you like best.
+
+### Step 3: Let Claude plan the scenes
+
+Claude now plans every scene and even counts for you: a hundred seats, then only one left. You don't have to explain the danger, because people see one empty seat and understand. The prompt also adds strong little ideas, like a door that only opens from the outside, so somebody has to stay out there. One short question and one short answer ("Who opens the door?" "Me.") is all the dialogue you need.
+
+### Step 4: Make the four sheets first
+
+Before the first scene, Claude gives you four sheets: the hero, the old man, a few people for the crowd, and the empty beach. Make these four pictures first. They are your actors and your stage. When they are good, the rest is easy; when they are bad, you fight with every single scene.
+
+### Step 5: Make the pictures in Google Flow
+
+Open Google Flow, choose image and paste the first prompt. Pictures cost zero credits, so take your time: if the arms look wrong or the face looks strange, try again until you really like it. Then add your hero's picture with the plus button every time she appears in a scene. That is why Zara keeps the same short black hair, orange suit and yellow gloves in every shot: it is one picture used again and again.
+
+### Step 6: Turn the pictures into clips
+
+Choose video, then frames, and check the model. Veo 3.1 Lite costs ten credits per clip, and a free account gets enough daily credits for about five clips, so plan on five clips today and five tomorrow. For water, a start picture and one simple movement is enough, for example the wave breaking over the dome with heavy green water and white foam. Often the first try is a keeper.
+
+### Step 7: Fix the clips that go wrong
+
+Faces are harder than water. When a block character talks, Flow likes to add hands, and suddenly there is a fist in the shot. Go close (just the head and shoulders), use the same picture as start and end frame, and write that no hands come into the picture. If an object comes out wrong, like a ball hanging on a cable when it should float, be very clear: it floats freely, no rope, no cable, no hook. You can also tell Claude what you see, and it changes only the line that causes the problem.
+
+### Step 8: Cut the film together
+
+Claude gives you a list with the best seconds of every clip. In Flow, open scenes, press new scene and add the clips one by one, then pull the white handle to make them shorter. Most shots in the example are only three or four seconds long. Use sound too: when the water covers the dome, the music disappears, leaving a deep, soft sound and two quiet seconds before somebody turns the wheel.
+
+## Tips for better results
+
+- **Fix, don't remake.** If a picture is almost right, keep it and write "keep this picture exactly the same, change only one thing." That is how the extra empty seats were filled without breaking the story.
+- **Keep directions the same.** The sea is always on the left in every picture. If the wave comes from the left once and from the right the next time, viewers get lost.
+- **Show the size.** A wave alone is only water; a wave behind a tower is a monster. Always put something everybody knows (a house, a palm tree, a person) next to it.
+- **One action per clip.** Write one sentence for the movement. When you write five things, Flow forgets two of them. Ask people in the background to sit still like statues so only the water moves.
+- **Let the light tell the story.** Grey and dark before the wave, green under water, gold in the morning. Claude writes the light for every scene, so read that column before you make the pictures.
+
+## FAQ
+
+### Do I need Roblox Studio or any animation skills?
+
+No. The block characters are made as pictures in Google Flow and turned into clips there, and Claude plans the story and writes every prompt. Use your own characters and places, with no logos and no famous characters.
+
+### Can I really make this for free?
+
+Yes. Pictures in Google Flow cost zero credits, and the free daily credits cover about five video clips a day with Veo 3.1 Lite. A full film may simply take a few days.
+
+### How do I make my own version of the story?
+
+Keep the idea and change the danger and the safe place: a volcano and a cable car, a sandstorm and an old bus, or a flood in the city and one small boat. Then give it one hidden thing, like a big red sled standing behind the hero in the very first picture, and you have your ending.
+
+One seat is left: would you take it, or give it away? Watch the full video above and tell us in the comments.
