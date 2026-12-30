@@ -1,0 +1,261 @@
+0:00 Look at this Roblox video.
+0:02 Eight million views,
+in only thirteen days.
+0:05 And now look at this one.
+0:06 Three point four million
+views, in two weeks.
+0:09 Do you want to make viral Roblox
+videos like these, for free?
+0:13 Today I'll show you every single step,
+0:15 from my master prompt to the last cut.
+0:18 But first, look what I made for you.
+0:20 It's called, One Seat Left.
+0:22 A giant wave is coming,
+there is one safe place,
+0:24 and inside, only one empty seat.
+0:27 But two people are still outside.
+0:30 I really made it with
+Claude and Google Flow.
+0:32 And you can do it too,
+with the free credits,
+0:34 without spending a single penny.
+0:36 So watch my movie now, and look for
+one normal thing that saves a life.
+0:41 After that, we start with step one.
+1:51 Now you know the hidden thing.
+1:52 It was the ice cream ball.
+1:54 Look at this picture again.
+1:55 It stood next to the dome the whole time.
+1:58 You saw it, and you didn't think about it.
+2:00 And that is why the ending feels good.
+2:02 It isn't luck.
+2:03 It was there from the beginning.
+2:05 So today, we make a full
+story, with free AI tools.
+2:09 You need Claude, Google Flow,
+and one free master prompt.
+2:13 Look at this picture.
+2:14 It is quiet.
+2:16 And now, the wave comes down.
+2:18 Let's start with the choice, because
+that is the heart of the story.
+2:22 My master prompt is free, on my website,
+2:24 aitrendstudios.com.
+2:27 The link is in the description.
+2:28 Open the page, copy all of
+it, paste it into Claude,
+2:31 and press enter.
+2:33 It asks you, what is coming,
+where can people hide,
+2:36 and who gives away the last place?
+2:39 And this is my answer.
+2:41 A giant tsunami.
+2:43 People can hide in a
+glass dome on the beach.
+2:45 Zara, the engineer who built it,
+2:47 gives the last seat to an
+old ice cream man.
+2:50 Claude writes five stories.
+2:51 And under each story, there
+is a line with the name,
+2:55 the hidden thing.
+2:56 That is my favourite part.
+2:58 It is something normal,
+and you see it early.
+3:01 Nobody talks about it.
+3:02 And later, it saves a life.
+3:04 In my story, it was the ice cream ball.
+3:07 So read that line first,
+and then choose your story.
+3:10 I type the number I like,
+and Claude plans the scenes.
+3:12 It also counts for you.
+3:14 A hundred seats, then one.
+3:16 You don't need to explain the danger.
+3:18 People see one empty seat,
+and they understand.
+3:21 And there is one more good idea in here.
+3:23 The door opens only from outside.
+3:26 So somebody has to stay out there.
+3:28 That is one short question,
+and one short answer.
+3:31 Who opens the door?
+3:33 Me.
+3:34 Before the first picture,
+Claude gives you four sheets.
+3:37 The hero, the old man, a
+few people for the crowd,
+3:40 and the empty beach.
+3:42 Make these four first.
+3:44 They are like your actors and your stage.
+3:46 When they are good, the rest is easy.
+3:48 When they are bad, you
+repair every single scene.
+3:52 Now the pictures.
+3:53 Open Google Flow, choose image,
+and paste the first prompt.
+3:57 That is your hero.
+3:59 Pictures cost zero credits,
+so take your time.
+4:02 If the arms look wrong, or
+the face looks strange,
+4:04 try it again, until you really like her.
+4:07 Then add her picture with the plus,
+4:09 every time she is in a scene.
+4:11 Look at Zara here, and here, and here.
+4:14 The same short black hair,
+the same orange suit,
+4:17 the same yellow gloves.
+4:18 That is not luck.
+4:19 That is one picture, used again and again.
+4:22 Now a mistake I made.
+4:24 I wanted the people in
+their seats, and I counted.
+4:27 There was more than one empty seat.
+4:29 Then the whole story is broken.
+4:31 So don't make a new picture.
+4:33 Use the old one, and write, keep
+this picture exactly the same,
+4:37 change only one thing.
+4:38 Fill the seats.
+4:39 And now, it is right.
+4:41 The same trick works for the sea.
+4:43 The sea is always on the left side,
+4:45 in every picture.
+4:46 If the wave comes from the left once,
+4:48 and from the right the next
+time, people get lost,
+4:51 and they stop watching.
+4:53 You can see the size of the wave,
+because the towers are next to it.
+4:56 A wave alone is only water.
+4:59 A wave behind a tower is a monster.
+5:00 So always put something into the
+picture that everybody knows.
+5:05 A house, a palm tree, or a person.
+5:08 Now we make it move.
+5:09 Choose video, then frames,
+and look at the model.
+5:12 Veo 3.1 Lite costs ten
+credits for one clip.
+5:16 With a free account, you get
+fifty credits every day.
+5:19 So you make five clips today,
+and five clips tomorrow.
+5:22 Water is easy, and that surprised me.
+5:25 I use only a start picture.
+5:27 Then I write one move.
+5:29 The wave breaks over the dome.
+5:30 Heavy green sea water, with white foam.
+5:33 And look what comes back.
+5:35 The first try, and I keep it.
+5:38 Faces are harder.
+5:40 When a block person talks,
+Flow wants to give them hands.
+5:43 Look at this one.
+5:44 Suddenly, there is a fist.
+5:46 So go close.
+5:47 The head and the shoulders,
+and nothing else.
+5:49 I use the same picture for start and end,
+5:52 and I write, no hands
+come into the picture.
+5:55 And look at this one.
+5:56 The ball should float under water.
+5:58 But Flow put it on a cable, like a lamp.
+6:01 So be very clear.
+6:02 It floats freely, no rope, no cable,
+6:05 no hook.
+6:06 When something is wrong,
+tell Claude what you see.
+6:09 It changes only the line that causes it.
+6:11 And the ride on the wave
+is my favourite clip.
+6:14 One ball, one wave, and the
+camera goes along with it.
+6:18 I wrote only one sentence for the action.
+6:20 The ball rides on top of the
+wave between the towers.
+6:23 That is enough.
+6:24 When you write five things,
+Flow forgets two of them.
+6:28 One more thing about
+people in the background.
+6:30 If they all move, it
+looks strange very fast.
+6:33 So I write, they sit still like statues.
+6:36 Now only the water moves, and your
+eyes go where I want them to go.
+6:40 Look at the colours too.
+6:42 Before the wave, everything
+is grey and dark.
+6:45 Under water, it is green.
+6:46 And in the morning, it is gold.
+6:49 You don't have to say
+that the danger is over.
+6:51 The light says it.
+6:52 Claude writes the light
+into every scene for you.
+6:55 So read that column, before
+you make the pictures.
+6:58 Last step, the cut.
+7:01 Claude gives you a list with
+the best seconds of every clip.
+7:04 In Flow, open scenes, press new scene,
+7:07 and add the clips one by one.
+7:09 Pull the white handle
+to make them shorter.
+7:11 Most of my shots are three
+or four seconds long.
+7:14 And use your ears too.
+7:16 When the water covers the
+dome, the music goes away.
+7:19 There is only a deep, soft sound.
+7:22 Then two quiet seconds.
+7:24 And then, somebody turns the wheel.
+7:26 Those two seconds feel very
+long, and that is good.
+7:30 And one more thing about the words.
+7:32 In this whole story, people say
+only a few short sentences.
+7:36 Everything else, you see.
+7:38 If you turn the sound off, you
+should still understand it.
+7:41 Try that with your own story.
+7:43 It is a very honest test.
+7:45 Now it's your turn.
+7:46 Take another danger,
+and another safe place.
+7:49 A volcano, and a cable car.
+7:50 A sandstorm, and an old bus.
+7:53 A flood in the city, and one small boat.
+7:56 Let's try the volcano.
+7:58 The last cable car goes down.
+7:59 There is room for one more person.
+8:01 The driver gives the
+place to a young cook.
+8:04 But somebody has to pull the
+lever at the top, so he stays.
+8:07 And what stands behind him
+in the very first picture?
+8:10 A big red sled, for the tourists.
+8:12 So he rides down next to the lava,
+and he is at the bottom before them.
+8:16 You see?
+8:17 One hidden thing, and
+you have your ending.
+8:20 Please use your own people
+and your own places.
+8:22 No logos, and no famous characters.
+8:25 Then nobody can take the
+story away from you.
+8:27 The master prompt is free,
+on aitrendstudios.com,
+8:31 and the link is in the description.
+8:33 If this helped you, give it a like,
+8:34 and please subscribe.
+8:36 And now tell me in the comments.
+8:38 One seat is left.
+8:39 Would you take it, or
+would you give it away?
+8:41 Thank you for watching.
