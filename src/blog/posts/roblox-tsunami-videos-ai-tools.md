@@ -11,6 +11,7 @@ articleSource: description
 articleHash: d297091ff145
 promptDocx: /assets/prompts/roblox-tsunami-videos-ai-tools.docx
 promptPdf: /assets/prompts/roblox-tsunami-videos-ai-tools.pdf
+descriptionLinked: true
 prompt: |-
   Viral Roblox Tsunami Story: Master Prompt
   👇  Copy everything below this line into Claude.
