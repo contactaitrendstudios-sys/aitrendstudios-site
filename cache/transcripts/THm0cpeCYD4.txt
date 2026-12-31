@@ -1,0 +1,207 @@
+0:01 Listen. Somebody knocks on
+her door, and says, it's Mama.
+0:04 And then her phone lights up.
+A message, from Mama.
+0:08 I'm still at work.
+0:10 Stories like this are
+everywhere right now.
+0:13 This one has one point nine
+million views, in five days.
+0:16 And this one, six hundred
+seventy-five thousand, in four days.
+0:21 And this one is mine.
+Claude planned it with me,
+0:24 and Google Flow made the
+clips, with free credits.
+0:28 Watch it first. It's one minute long.
+0:29 And ask yourself one question.
+Who is lying to her?
+1:37 So, who was it? Go back to the second
+picture, and look under the bed.
+1:41 Two small eyes.
+1:42 They were there before
+the first message came.
+1:44 And nobody in the film explains it.
+1:47 One phone rings, and you
+understand everything.
+1:50 That's the kind of story we
+make today, in five steps.
+1:53 Step one.
+1:54 The master prompt. It's free,
+on my website, aitrendstudios.com.
+1:59 And the link is in the description.
+2:01 Open the page for this video,
+and copy the whole prompt.
+2:04 Then go to claude.ai, paste it into the
+big box, and press the orange arrow.
+2:10 Claude asks you only one question.
+2:12 Who is alone tonight, where are
+they, and what do they hear?
+2:16 Don't think about monsters now.
+2:18 Think about a sound in
+your own home. A knock.
+2:21 A lift that stops on your floor.
+2:23 Somebody who says your name.
+This is my answer.
+2:26 Hana is nineteen, and alone
+in her bedroom at night.
+2:30 Her mother knocks on the door.
+2:31 And then a message comes from her mother.
+2:33 I'm still at work.
+2:36 Step two.
+2:36 Choose your story.
+2:38 Claude writes five of them.
+2:39 And I'll tell you how I choose.
+2:41 I only read the last sound.
+2:43 If I have to read it twice,
+it's too difficult.
+2:46 If I want to look behind me, I take it.
+2:48 Look at number two. A phone buzzes
+on the floor, right beside her ear.
+2:52 That's the one.
+2:54 Now look at the line
+under the story. The clue.
+2:57 That's a small thing you see
+early, and then you forget it.
+3:00 I wanted a different clue.
+3:02 So I type two, and I
+write what should change.
+3:05 The clue is two small eyes under the bed.
+3:08 You can change anything.
+Just write it in normal words.
+3:11 And then Claude does
+something very useful.
+3:14 It draws a map of the room, in words.
+3:17 The door is on the left.
+The bed is in the middle.
+3:20 The window is on the right.
+3:21 It sounds boring, but it saves your film.
+3:24 If the door is suddenly on the other
+side, nobody is afraid any more.
+3:28 They only look for the mistake.
+3:30 Under the map, you get fifteen
+scenes, with the camera,
+3:33 the light, the sound,
+and every spoken word.
+3:37 Step three.
+3:38 The pictures. Type next, and Claude
+writes a prompt for every person,
+3:42 for the room, and for every scene.
+3:44 Now open Google Flow, and choose image.
+3:47 It uses zero credits, so take your time.
+3:50 First, make Hana.
+3:52 Her front, her side,
+and her face, in one picture.
+3:55 And give her one bright colour.
+3:57 The room is dark blue,
+and her jumper is yellow.
+4:00 So you find her in every
+picture, even under the bed.
+4:03 Then make the empty room.
+4:05 For a scene, press the plus, and add Hana.
+4:08 Press it again, and add the room.
+4:11 Then paste the prompt from Claude.
+4:13 My room has a dark door,
+so I changed that word.
+4:16 Press the arrow, and wait a
+few seconds. There she is.
+4:19 And look under the bed. Did you see them?
+4:22 Later, a phone lights up beside her.
+4:24 For that I need two pictures,
+one with light, and one without.
+4:28 So I took the picture with the light,
+4:30 and I wrote, keep this
+picture exactly the same.
+4:33 Change only one thing.
+The phone screen is off.
+4:36 The first time, it failed. That happens.
+4:39 Press this button, and Flow tries again.
+4:41 It costs nothing. And now I have both.
+4:45 Step four.
+4:46 Now it moves.
+4:48 Click here, and choose video, then
+frames, and Veo three point one Lite.
+4:53 One clip uses ten credits, and a free
+account gets fifty credits every day.
+4:58 Now you see two boxes, start and end.
+5:00 And here is my trick for scary films.
+5:02 I put the same picture in both.
+5:04 So nothing can run away,
+and only small things move.
+5:08 Her head. The rain.
+5:10 Paste the clip prompt from Claude,
+press the arrow, and wait a little.
+5:14 Look. She turns to the door.
+And the eyes don't move.
+5:18 For the phone, I use the two pictures.
+5:21 The dark one is the start,
+and the one with light is the end.
+5:24 And the phone wakes up beside her.
+5:26 That's the best moment of the whole
+film, and it's only two pictures.
+5:31 And now a mistake that cost me a clip.
+5:33 I wrote that somebody knocks.
+And Flow opened the door.
+5:37 The whole secret was gone.
+5:39 So I told Claude what happened,
+and it found the line that caused it.
+5:42 Knocks on wood, only heard.
+The door stays closed.
+5:46 You can do this with every bad clip.
+5:48 Write what you see, and ask for one fix.
+5:51 Step five.
+5:52 The cut.
+5:54 Type next one more time,
+and you get a table.
+5:56 It tells you which seconds
+to keep, and what we hear.
+5:59 Put your clips in this order,
+in any free video editor.
+6:03 My film isn't exactly like this plan.
+6:05 I changed some lines, until it felt right.
+6:07 You can do that too. And write
+the phone messages in the editor.
+6:11 Don't let the video tool write them,
+6:12 because the letters often come out wrong.
+6:14 Leave every message on the
+screen for about three seconds.
+6:18 And now the most important part.
+6:21 Close your eyes for a moment.
+6:22 Rain.
+6:23 One low tone. And then,
+take everything away.
+6:28 If you put loud music there, nobody jumps.
+6:30 The quiet does it.
+6:31 And show the last face only
+for a moment. Then black.
+6:35 What people don't see is always worse.
+6:39 Before you upload, check three things.
+6:41 Is the door always on the same side?
+6:43 Can you read every
+message on a small phone?
+6:45 And does somebody explain the ending?
+6:48 Then take that line out.
+6:50 Now it's your turn. A taxi driver
+has a woman on the back seat.
+6:53 And the same woman is
+standing outside, in the rain.
+6:57 A night guard looks at his camera,
+and somebody is standing behind him.
+7:00 Or you move into a new flat,
+and the neighbour says,
+7:03 nobody has lived there for years.
+7:06 One sentence is enough,
+and Claude makes five stories from it.
+7:10 Please keep it without blood.
+7:11 It's scarier, and it's
+safer for your channel.
+7:13 The master prompt is free,
+on aitrendstudios.com,
+7:17 and the link is in the description.
+7:18 If this video helped you,
+please like it, and subscribe.
+7:21 And tell me in the comments.
+7:23 At which second did you
+know that Mama was real?
+7:26 Thank you for watching.
+And check your door.
