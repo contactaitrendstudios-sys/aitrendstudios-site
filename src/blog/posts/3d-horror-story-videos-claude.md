@@ -23,6 +23,7 @@ tools:
     url: https://www.capcut.com
     note: "Editing"
   - name: "Web browser"
+descriptionLinked: true
 prompt: |-
   Viral 3D Horror Story: Master Prompt
   👇  Copy everything below this line into Claude.
