@@ -11,6 +11,7 @@ articleSource: description
 articleHash: 14701b2935ad
 promptDocx: /assets/prompts/anime-videos-claude.docx
 promptPdf: /assets/prompts/anime-videos-claude.pdf
+descriptionLinked: true
 prompt: |-
   Anime Rescue Film: Master Prompt
   👇  Copy everything below this line into Claude.
