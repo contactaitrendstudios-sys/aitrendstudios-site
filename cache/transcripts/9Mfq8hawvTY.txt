@@ -1,0 +1,225 @@
+0:00 A tower falls.
+0:01 One hand stops it. A sea monster.
+0:04 A burning train. A whole army.
+0:07 She saves everyone.
+0:09 But every rescue breaks
+her glove a little more.
+0:12 So, who saves her?
+0:14 You will see it at the end of this video.
+0:16 Anime rescue videos are
+exploding right now.
+0:19 This one has more than one
+point six million views.
+0:22 And this one, more than three
+hundred and sixty thousand.
+0:25 And on the right, that is mine.
+0:28 I made it with Claude and Google Flow,
+and you can make yours for free.
+0:32 My master prompt is free too.
+And the best part is this.
+0:35 First, it is only a picture.
+And now, it moves.
+0:41 Step one, the story.
+0:43 I copy my master prompt, open Claude,
+paste it, and press enter.
+0:48 Claude asks one question.
+0:49 Who is your hero, and what is the
+one thing they use to save people?
+0:54 I write, Sena, a night rescue paramedic,
+0:57 with a silver glove
+that can stop anything.
+0:59 The enemy is the Breaker.
+1:01 And at the end, everybody
+she saved comes back.
+1:04 That last sentence is
+the heart of the film.
+1:06 A strong hero is normal.
+1:09 A hero who needs help, that is new.
+1:12 Claude gives me five stories,
+and I type the number of my favourite.
+1:16 Do you want other worlds,
+or other clothes?
+1:18 Just tell Claude, and it
+writes the scenes again.
+1:21 Here is my scene table. Fourteen scenes,
+and every world has its own colour.
+1:26 Blue rain. Green sea.
+Orange desert. Red snow.
+1:31 So you always know where you
+are, even without a voice.
+1:34 By the way, you can copy the
+same master prompt for free.
+1:38 It is on our website, and the
+link is in the description.
+1:41 Now look at this one again.
+1:42 The tower comes down,
+and it stops on her palm.
+1:45 That is one picture,
+and one small sentence.
+1:48 Here is how I made it.
+1:50 Step two, the pictures.
+1:52 I type next, and Claude writes
+a prompt for every scene.
+1:56 At the top are the fixed lines.
+1:58 Black hair with one white streak.
+2:00 White coat, orange bands.
+2:02 Silver glove on the right hand,
+and the left hand is bare.
+2:05 Claude repeats them in every prompt.
+2:07 That is why she never changes.
+2:09 Open Google Flow, choose image,
+and look, zero credits.
+2:13 First I make one picture of Sena,
+and one picture of the people she saves.
+2:18 Then I add these two to every new scene,
+2:20 paste the prompt, and press the arrow.
+2:22 Same face, new world.
+2:25 Step three, the clips.
+2:27 And here is the trick that saves
+you more than half of your credits.
+2:30 Open the settings.
+2:32 This model wants twenty
+four credits for one clip.
+2:35 Now choose Veo three point
+one Lite. Ten credits.
+2:39 A free account gets fifty every day,
+2:41 so that is five clips a day, and not two.
+2:44 But first, we need the video prompts.
+2:46 So I go back to Claude,
+and type next again.
+2:49 Every video prompt has the same six lines.
+2:52 The action, and that is only one move.
+2:54 The small moves, like rain and hair.
+2:57 The camera.
+2:58 The sound.
+3:00 Then, what must stay the same.
+3:02 And at the end, what I don't want to see.
+3:04 You don't have to write any
+of this. You only copy it.
+3:07 Now the second trick.
+3:09 I put the same picture
+into start, and into end.
+3:12 So Flow has to come back to the
+same face, and the same glove.
+3:16 Paste the video prompt, press the
+arrow, and wait about a minute.
+3:20 And there it is.
+3:26 And listen to this one.
+The rain, and her voice.
+3:29 Flow makes the sound
+together with the clip.
+3:32 I wrote only two words for her. Not today.
+3:35 Short lines work best. Six words or less.
+3:39 The sea.
+3:40 This serpent is as big as a house.
+3:43 Watch what happens when the glove hits.
+3:45 For this clip I used only a start picture,
+3:47 because the serpent has
+to move away. So remember.
+3:50 If everything should stay,
+use start and end.
+3:53 If something has to leave
+the picture, use only start.
+3:57 The desert.
+3:58 The last wagon hangs over
+the edge, and she holds it.
+4:02 Now look at the picture.
+She is already there.
+4:05 The wagon is already there.
+4:06 And the people are already at the windows.
+4:09 That is important.
+4:11 Everybody who acts in the clip
+must be in the first picture.
+4:14 Then Flow only has to move them.
+4:16 Two small tips here.
+Never put more than three clear faces
+4:20 into one picture,
+or the faces get mixed up.
+4:23 And when your hero holds something heavy,
+4:25 write that the open palm and
+all five fingers touch it.
+4:28 Then the stone looks really heavy,
+and not like it is floating in the air.
+4:32 The snow.
+4:33 This picture was wrong
+at first. Do you see it?
+4:36 The white streak in her hair is gone.
+4:39 I didn't write a new prompt.
+I asked Flow for one small change.
+4:43 Give her one thin white streak,
+and keep everything else the same.
+4:46 And now look at the glove.
+4:48 There is the first crack.
+4:49 This is the most important
+second in the film,
+4:52 because now you know she can lose.
+4:54 Show it big, and show it alone.
+4:57 Not every clip was good.
+4:59 Here the wagon falls down
+with everybody inside.
+5:02 Here the serpent slides back towards
+the boat, after she already hit it.
+5:06 The fix is always the same.
+5:08 Ask for one small move,
+and say where it stops.
+5:11 And if only two seconds are good,
+keep only these two seconds.
+5:16 And this happens to everybody,
+so don't stop after one bad clip.
+5:19 Change one line, and try it again.
+5:21 If you like, tell Claude what went wrong.
+5:24 It changes only that line, and shows
+you the old one and the new one.
+5:29 Step four, put it together.
+5:31 In Flow, open scenes, press new scene,
+5:34 and add your clips one after the other.
+5:37 Pull the white handle to cut the end.
+5:39 Cut exactly on the hit.
+5:41 And before the big surprise,
+one second of silence.
+5:44 Part five of the prompt
+gives you the whole list.
+5:47 The music comes last.
+5:49 Slow drums under the rescues, and when
+the glove breaks, the music stops.
+5:53 Silence is stronger than any sound.
+5:56 You can add the music in
+any free video editor.
+5:59 And now, the answer.
+6:01 Who saves her? Turn up the sound.
+7:13 The old woman, the fisherman,
+the train driver and the guard.
+7:16 Everybody she saved.
+7:18 That is why people watch until the end.
+7:20 They got a question in the first
+minute, and they want the answer.
+7:24 Now make your own.
+A firefighter with a rope.
+7:27 A baker with a magic bell.
+7:28 A night nurse with a lantern.
+7:30 Take one hero, one tool,
+and four people to save.
+7:34 And don't use famous characters.
+7:35 Make your own, then the
+film belongs to you.
+7:38 Let me show you how fast this works.
+7:41 I take the firefighter.
+7:42 Her tool is an old rope that never tears.
+7:45 Now four worlds.
+7:47 A flood, a mine, a frozen
+lake, and a burning ship.
+7:51 Every rescue costs one thread of the rope.
+7:53 At the end, only one thread is left,
+and she is the one who falls.
+7:58 And then, four people
+pull her up. You see?
+8:01 The same four steps,
+and a completely new film.
+8:04 You can copy the master prompt on our
+website, A I trend studios dot com.
+8:08 The link is in the description.
+8:10 If this helped you, give it
+a like, and please subscribe.
+8:13 And tell me in the comments.
+8:14 Who would your hero save first?
+Thank you for watching.
